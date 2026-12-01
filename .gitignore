@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# VS Code sozlamalari
+.vscode/
+*.code-workspace
+
+
+
+
+media
+
