@@ -2,14 +2,41 @@ from django.shortcuts import render
 from app1.models import Category, Post, Comment, Contact
 from django.db.models import Q
 
-def category(request):
-    ctx = {}
+def category(request, slug):
+    categories = Category.objects.filter(is_menu=True)
+    one_ctg = Category.objects.filter(slug=slug).first()
+    post = Post.objects.filter(category=one_ctg).order_by('-id')
+
+
+    ctx = {
+        'categories': categories,
+        'one_ctg': one_ctg,
+        'post': post
+    }
     return render(request, 'category.html', ctx)
 
 
 
 def contact(request):
-    ctx = {}
+    categories = Category.objects.filter(is_menu=True)
+    ctx = {
+        'categories': categories
+    }
+
+
+    # if request.POST:
+    #     data = request.POST
+    #     form = ContactFrom(data)
+    #     if form.is_valid():
+    #         form.save()
+    #         ctx['success'] = 'Murojaat yuborildi'
+    #         send_contact_message()
+    #         ctx['javob'] = 'Murojaat yuborildi'
+    #     else:
+    #         print(">>>", form.errors)
+    #     return render(request, 'contact.html', ctx)
+
+
     return render(request, 'contact.html', ctx)
 
 
@@ -23,13 +50,24 @@ def index(request):
         Q(description__icontains='actual')
 
     )[:3]
-    ctx = {}
+
+
+
+    ctx = {
+        'categories': categories,
+        'actual': actual
+    }
     return render(request, 'index.html', ctx)
 
 
 
 def search(request):
-    ctx = {}
+    categories = Category.objects.filter(is_menu=True)
+
+
+    ctx = {
+        'categories': categories
+    }
     return render(request, 'search.html', ctx)
 
 
