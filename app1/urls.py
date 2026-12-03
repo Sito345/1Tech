@@ -1,13 +1,12 @@
 from django.urls import path
-from .views import index
+from .views import index, category, contact, search, view
 
 
 
-# urlpatterns = [
-#     path('', views.index, name='home'),
-#     path('category/<slug:slug>/', views.category, name='category'),
-#     path('contact/', views.contact, name='contact'),
-#     path('search/', views.search, name='search'),
-#     path('view/<int:pk>/', views.view, name='view'),
-    
-# ]
+urlpatterns = [
+    path('', index, name='home'),
+    path('category/<slug:slug>/', category, name='category'),
+    path('contact/', contact, name='contact'),
+    path('search/', search, name='search'),
+    path('view/<int:pk>/', view, name='view'),
+]
