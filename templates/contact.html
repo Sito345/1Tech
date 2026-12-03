@@ -3,10 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Buyurtma rasmiylashtirish va Aloqa — 1market.uz</title>
+  <title>Aloqa — 1news.uz</title>
+  <meta name="description" content="1news.uz tahririyati bilan bog'lanish.">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+
+  <!-- Shriftlar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Unbounded:wght@500;600;700&display=swap">
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <!-- Tanlangan mavzuni (tungi/kunduzgi) sahifa chizilishidan oldin qo'llash -->
   <script>
     try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}
   </script>
@@ -86,11 +94,26 @@
             <button type="button" class="tab-btn" onclick="switchMode('msg',this)">✉️ Savol va Aloqa</button>
           </div>
 
-          <form id="form-order" onsubmit="submitOrder(event)">
-            <h1 style="font-size:21px;margin-bottom:18px;">Qabul qiluvchi ma'lumotlari</h1>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div class="field"><label>Ism familiya</label><input type="text" class="input" placeholder="Jasur Karimov" required></div>
-              <div class="field"><label>Telefon raqam</label><input type="tel" class="input" placeholder="+998 90 123-45-67" required></div>
+          <div class="map">
+            <img src="{% static 'img/map.svg' %}" alt="Tahririyat joylashuvi xaritada">
+            <div class="map__pin"><b>1news.uz tahririyati</b>Erkinlik ko'chasi, 108</div>
+          </div>
+          <figure class="office">
+            <img src="{% static 'img/office.svg' %}" alt="Tahririyat ofisi" loading="lazy">
+          </figure>
+        </div>
+
+        <section class="form-card">
+          <h2>Fikr-mulohaza</h2>
+          <p>Yangilik, taklif yoki shikoyatingiz bormi? Yozing — 24 soat ichida javob beramiz.</p>
+          <form action="#" method="post" class="form">
+            <div class="form__row">
+              <label>Ismingiz
+                <input type="text" name="name" class="input" placeholder="Ism Familiya" required>
+              </label>
+              <label>Email
+                <input type="email" name="email" class="input" placeholder="siz@example.com" required>
+              </label>
             </div>
 
             <div class="field">
@@ -163,30 +186,6 @@
   <footer class="footer"><div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;"><span>© 2026 1market.uz. Barcha huquqlar himoyalangan.</span><span>+998 71 200-00-00</span></div></footer>
   <div class="toast" id="toast"></div>
 
-  <script>
-    const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+" so'm";
-    let cart=JSON.parse(localStorage.getItem('cart_1m')||'[]'), promo=Number(localStorage.getItem('promo_1m')||0);
-    function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._id);t._id=setTimeout(()=>t.classList.remove('show'),2200);}
-    function switchMode(m,b){document.querySelectorAll('.tabs .tab-btn').forEach(x=>x.classList.remove('is-active'));b.classList.add('is-active');document.getElementById('form-order').style.display=m==='order'?'block':'none';document.getElementById('form-msg').style.display=m==='msg'?'block':'none';}
-    function chQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<=0)cart.splice(idx,1);localStorage.setItem('cart_1m',JSON.stringify(cart));renderOrder();}
-    function applyPromo(){const v=document.getElementById('promo-in').value.trim().toUpperCase();if(v==='SALE10'){promo=0.1;localStorage.setItem('promo_1m','0.1');showToast('SALE10: 10% chegirma qo\'llandi!');}else{promo=0;localStorage.setItem('promo_1m','0');showToast('Promokod topilmadi');}renderOrder();}
-    function renderOrder(){
-      const raw=cart.reduce((s,i)=>s+i.price*i.qty,0);
-      const selDel=Number(document.querySelector('input[name="del"]:checked')?.value||0);
-      const del=raw===0?0:(selDel||(raw<500000?25000:0));
-      const tot=raw*(1-promo)+del;
-      document.getElementById('order-items').innerHTML=cart.length?cart.map((i,idx)=>`<div class="sum-item"><div><b>${i.name}</b><br><span style="color:var(--muted)">${fmt(i.price)}</span></div><div class="qty-ctrl"><button type="button" onclick="chQty(${idx},-1)">−</button><b>${i.qty}</b><button type="button" onclick="chQty(${idx},1)">+</button></div></div>`).join(''):'<p style="color:var(--muted);font-size:13.5px;padding-bottom:12px;">Savatchangiz hozircha bo\'sh. <a href="category.html" style="color:var(--primary);font-weight:600;">Katalogga o\'tish →</a></p>';
-      document.getElementById('del-fee').textContent=del?fmt(del):'Bepul';
-      document.getElementById('order-tot').textContent=fmt(tot)+(promo?' (−10%)':'');
-    }
-    function submitOrder(e){
-      e.preventDefault();
-      document.getElementById('ord-id').textContent='#1M-'+Math.floor(1000+Math.random()*9000);
-      localStorage.removeItem('cart_1m');
-      document.getElementById('ok-modal').classList.add('open');
-    }
-    document.getElementById('theme-toggle').onclick=()=>{const d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);};
-    renderOrder();
-  </script>
+  <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>

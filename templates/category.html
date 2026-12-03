@@ -3,10 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Katalog — Smartfonlar va gadjetlar | 1market.uz</title>
+  <title>Jamiyat — 1news.uz</title>
+  <meta name="description" content="Jamiyat bo'limidagi so'nggi yangiliklar.">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+
+  <!-- Shriftlar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Unbounded:wght@500;600;700&display=swap">
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <!-- Tanlangan mavzuni (tungi/kunduzgi) sahifa chizilishidan oldin qo'llash -->
   <script>
     try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}
   </script>
@@ -259,11 +267,9 @@
             <button type="button" class="chip" onclick="setCat('gadget',this)">⌚ Gadjetlar</button>
           </div>
 
-          <div class="toolbar">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button type="button" class="icon-btn" style="height:36px;min-width:36px;padding:0;" onclick="setView('grid')" title="To'r ko'rinish">▦</button>
-              <button type="button" class="icon-btn" style="height:36px;min-width:36px;padding:0;" onclick="setView('list')" title="Ro'yxat ko'rinish">☰</button>
-              <span style="font-size:13px;color:var(--muted);margin-left:6px;">Ko'rsatilmoqda: <b id="vis-cnt" style="color:var(--text);">9</b> ta</span>
+          <article class="card card--overlay card--xl" style="min-height: 460px; margin-bottom: 24px">
+            <div class="card__media">
+              <img src="{% static 'img/news/society.svg' %}" alt="">
             </div>
             <select id="sort-sel" class="input" style="width:auto;" onchange="applyFilters()">
               <option value="pop">Ommabopligi bo'yicha</option>
@@ -273,11 +279,11 @@
             </select>
           </div>
 
-          <div class="grid" id="cat-grid">
-            <article class="card" data-cat="phone" data-brand="apple" data-price="13990000" data-sale="1" data-rate="4.9">
-              <div class="card__stage"><span class="badge-tl bg-sale">−15%</span>
-                <div class="stage-actions"><button class="mini-act" onclick="toggleWish(this,'Smartphone Pro Max 16')">♡</button><button class="mini-act" onclick="quickView('Smartphone Pro Max 16, 256GB',13990000,'6.9 OLED 120Hz displey, 48MP uchlik kamera.')">👁</button></div>
-                <a href="view.html"><svg viewBox="0 0 100 100"><rect x="28" y="8" width="44" height="84" rx="9" fill="#1e293b"/><rect x="31" y="11" width="38" height="78" rx="7" fill="#6366f1"/></svg></a>
+          <div class="grid grid--2" style="margin-bottom: 24px">
+            <article class="card">
+              <div class="card__media">
+                <img src="{% static 'img/news/education.svg' %}" alt="" loading="lazy">
+                <span class="tag tag--solid tag--society">Jamiyat</span>
               </div>
               <div class="card__body">
                 <div class="card__meta"><span><b>★ 4.9</b> (142 sharh)</span><span>Apple</span></div>
@@ -287,11 +293,10 @@
                 <div class="card__foot"><div><span class="price-old">16 500 000</span><span class="price-now">13 990 000 so'm</span></div><button class="btn btn--sm" onclick="addToCart('Smartphone Pro Max 16',13990000)">Savatga</button></div>
               </div>
             </article>
-
-            <article class="card" data-cat="laptop" data-brand="apple" data-price="14800000" data-sale="0" data-rate="4.9">
-              <div class="card__stage"><span class="badge-tl bg-hit">Top</span>
-                <div class="stage-actions"><button class="mini-act" onclick="toggleWish(this,'Ultrabook Air M3')">♡</button><button class="mini-act" onclick="quickView('Ultrabook Air M3 13.6, 16/512GB',14800000,'M3 protsessor, 18 soat batareya, Liquid Retina.')">👁</button></div>
-                <a href="view.html"><svg viewBox="0 0 100 100"><rect x="14" y="20" width="72" height="48" rx="6" fill="#1e293b"/><rect x="18" y="24" width="64" height="40" rx="3" fill="#4f46e5"/><path d="M6 72h88l-5 8H11z" fill="#94a3b8"/></svg></a>
+            <article class="card">
+              <div class="card__media">
+                <img src="{% static 'img/news/health.svg' %}" alt="" loading="lazy">
+                <span class="tag tag--solid tag--society">Jamiyat</span>
               </div>
               <div class="card__body">
                 <div class="card__meta"><span><b>★ 4.9</b> (76 sharh)</span><span>Apple</span></div>
@@ -401,9 +406,173 @@
             </article>
           </div>
 
-          <div class="pages">
-            <a href="#" class="is-active">1</a><a href="#">2</a><a href="#">3</a><a href="#">→</a>
+          <div class="list-cards">
+            <article class="list-card">
+              <div class="card__media">
+                <img src="{% static 'img/news/city.svg' %}" alt="" loading="lazy">
+              </div>
+              <div class="card__body">
+                <span class="tag tag--society">Jamiyat</span>
+                <h3 class="card__title"><a href="view.html">Poytaxtda 40 ta yangi bolalar maydonchasi va sport hududi barpo etildi</a></h3>
+                <p class="card__excerpt">Maydonchalar inklyuziv jihozlar bilan ta'minlangan bo'lib, ular imkoniyati cheklangan bolalar uchun ham qulay.</p>
+                <div class="meta">
+                  <time class="meta__date">29.10.2026</time>
+                  <span class="meta__views">5 770</span>
+                  <span class="meta__comments">24</span>
+                </div>
+              </div>
+            </article>
+            <article class="list-card">
+              <div class="card__media">
+                <img src="{% static 'img/news/bazaar.svg' %}" alt="" loading="lazy">
+              </div>
+              <div class="card__body">
+                <span class="tag tag--economy">Iqtisodiyot</span>
+                <h3 class="card__title"><a href="view.html">Chorsu bozori rekonstruksiyadan so'ng yangi qiyofada ochildi</a></h3>
+                <p class="card__excerpt">Tarixiy gumbaz saqlab qolingan holda savdo rastalari, to'xtash joylari va piyodalar hududi to'liq yangilandi.</p>
+                <div class="meta">
+                  <time class="meta__date">29.10.2026</time>
+                  <span class="meta__views">4 118</span>
+                  <span class="meta__comments">31</span>
+                </div>
+              </div>
+            </article>
+            <article class="list-card">
+              <div class="card__media">
+                <img src="{% static 'img/news/train.svg' %}" alt="" loading="lazy">
+              </div>
+              <div class="card__body">
+                <span class="tag tag--tech">Texnologiya</span>
+                <h3 class="card__title"><a href="view.html">Toshkent–Samarqand yo'nalishida yangi tezyurar poyezd qatnovi boshlandi</a></h3>
+                <p class="card__excerpt">Yangi poyezd ikki shahar orasidagi masofani 1 soat 50 daqiqada bosib o'tadi.</p>
+                <div class="meta">
+                  <time class="meta__date">28.10.2026</time>
+                  <span class="meta__views">3 902</span>
+                  <span class="meta__comments">38</span>
+                </div>
+              </div>
+            </article>
+            <article class="list-card">
+              <div class="card__media">
+                <img src="{% static 'img/news/road.svg' %}" alt="" loading="lazy">
+              </div>
+              <div class="card__body">
+                <span class="tag tag--incident">Hodisalar</span>
+                <h3 class="card__title"><a href="view.html">Tungi reydlarda 300 dan ortiq yo'l harakati qoidabuzarligi aniqlandi</a></h3>
+                <p class="card__excerpt">Ichki ishlar organlari haydovchilarni tezlik rejimiga rioya qilishga chaqirdi.</p>
+                <div class="meta">
+                  <time class="meta__date">27.10.2026</time>
+                  <span class="meta__views">2 640</span>
+                  <span class="meta__comments">5</span>
+                </div>
+              </div>
+            </article>
+            <article class="list-card">
+              <div class="card__media">
+                <img src="{% static 'img/news/cotton.svg' %}" alt="" loading="lazy">
+              </div>
+              <div class="card__body">
+                <span class="tag tag--economy">Iqtisodiyot</span>
+                <h3 class="card__title"><a href="view.html">Fermerlar uchun tomchilatib sug'orish tizimlariga subsidiya ajratiladi</a></h3>
+                <p class="card__excerpt">Suvni tejovchi texnologiyalarni joriy etgan xo'jaliklarga xarajatlarning 50 foizigacha qoplab beriladi.</p>
+                <div class="meta">
+                  <time class="meta__date">27.10.2026</time>
+                  <span class="meta__views">1 985</span>
+                  <span class="meta__comments">12</span>
+                </div>
+              </div>
+            </article>
           </div>
+
+          <nav class="pagination" aria-label="Sahifalar">
+            <span class="is-disabled"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span>
+            <a href="#" class="is-active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">4</a>
+            <span>…</span>
+            <a href="#">12</a>
+            <a href="#" aria-label="Keyingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+          </nav>
+        </div>
+
+        <div class="sidebar">
+          <section class="widget">
+            <h3 class="widget__title">Ommabop</h3>
+            <ol class="ranked">
+              <li>
+                <div>
+                  <a href="view.html">«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi</a>
+                  <div class="meta">
+                    <time class="meta__date">31.10.2026</time>
+                    <span class="meta__views">12 480</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <a href="view.html">Navoiy viloyatida 500 MVt quvvatli quyosh elektr stansiyasi ishga tushdi</a>
+                  <div class="meta">
+                    <time class="meta__date">30.10.2026</time>
+                    <span class="meta__views">8 905</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <a href="view.html">Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a>
+                  <div class="meta">
+                    <time class="meta__date">30.10.2026</time>
+                    <span class="meta__views">6 312</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <a href="view.html">Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a>
+                  <div class="meta">
+                    <time class="meta__date">29.10.2026</time>
+                    <span class="meta__views">5 770</span>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <a href="view.html">Parlamentda raqamli xizmatlar to'g'risidagi qonun loyihasi muhokama qilindi</a>
+                  <div class="meta">
+                    <time class="meta__date">29.10.2026</time>
+                    <span class="meta__views">4 118</span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </section>
+          <section class="widget">
+            <h3 class="widget__title">Valyuta kurslari <span class="meta">MB, bugun</span></h3>
+            <table class="rates-table">
+              <thead>
+                <tr><th>Valyuta</th><th>Kurs</th><th>O'zgarish</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="cur"><span class="flag">$</span> USD</span></td><td>12 785,40</td><td class="up">+14,20</td></tr>
+                <tr><td><span class="cur"><span class="flag">€</span> EUR</span></td><td>13 912,06</td><td class="down">−8,35</td></tr>
+                <tr><td><span class="cur"><span class="flag">₽</span> RUB</span></td><td>158,72</td><td class="up">+0,41</td></tr>
+                <tr><td><span class="cur"><span class="flag">£</span> GBP</span></td><td>16 540,18</td><td class="down">−21,10</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="subscribe">
+            <h3 class="subscribe__title">Kunning asosiy yangiliklari pochtangizda</h3>
+            <p>Har kuni ertalab soat 8:00 da eng muhim 5 ta xabarni yuboramiz. Spam yo'q.</p>
+            <form action="#" method="post">
+              <input type="email" name="email" class="input" placeholder="Email manzilingiz" required>
+              <button type="submit" class="btn btn--block">Obuna bo'lish</button>
+            </form>
+          </section>
+          <!-- Reklama: NeoCoder -->
+          <a href="https://neocoder.netlify.app" class="ad" target="_blank" rel="noopener sponsored">
+            <img src="{% static 'img/ads/neocoder-side.svg' %}" alt="NeoCoder — yozish tezligingizni bepul tekshiring" loading="lazy">
+          </a>
         </div>
       </div>
     </div>
@@ -434,63 +603,6 @@
     </div>
   </aside>
 
-  <!-- TEZKOR KO'RISH MODAL -->
-  <div class="modal-bg" id="info-modal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal">
-      <button type="button" class="icon-btn" style="position:absolute;top:16px;right:16px;height:34px;min-width:34px;padding:0;" onclick="document.getElementById('info-modal').classList.remove('open')">✕</button>
-      <span style="font-size:11.5px;font-weight:700;color:var(--primary);text-transform:uppercase;">Tezkor ko'rish</span>
-      <h3 id="m-title" style="font-size:19px;margin:8px 0 12px;"></h3>
-      <p id="m-desc" style="font-size:14px;color:var(--muted);margin-bottom:20px;"></p>
-      <div id="m-foot" style="display:flex;justify-content:space-between;align-items:center;gap:12px;"></div>
-    </div>
-  </div>
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+" so'm";
-    let curCat='all', cart=JSON.parse(localStorage.getItem('cart_1m')||'[]'), wishes=JSON.parse(localStorage.getItem('wish_1m')||'[]'), promoRate=Number(localStorage.getItem('promo_1m')||0);
-    function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._id);t._id=setTimeout(()=>t.classList.remove('show'),2000);}
-    function saveCart(){localStorage.setItem('cart_1m',JSON.stringify(cart));renderCart();}
-    function addToCart(name,price){const it=cart.find(i=>i.name===name);if(it)it.qty++;else cart.push({name,price,qty:1});saveCart();showToast("Savatchaga qo'shildi: "+name);}
-    function chQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<=0)cart.splice(idx,1);saveCart();}
-    function applyPromo(){const v=document.getElementById('promo-in').value.trim().toUpperCase();if(v==='SALE10'){promoRate=0.1;localStorage.setItem('promo_1m','0.1');showToast('10% chegirma qo\'llandi!');}else{promoRate=0;localStorage.setItem('promo_1m','0');showToast('Promokod topilmadi');}renderCart();}
-    function renderCart(){
-      const cnt=cart.reduce((s,i)=>s+i.qty,0), raw=cart.reduce((s,i)=>s+i.price*i.qty,0), tot=raw*(1-promoRate);
-      document.getElementById('cart-count').textContent=cnt;
-      document.getElementById('wish-count').textContent=wishes.length;
-      document.getElementById('cart-total').textContent=fmt(tot)+(promoRate?' (−10%)':'');
-      const free=500000;
-      document.getElementById('ship-fill').style.width=Math.min(100,(raw/free)*100)+'%';
-      document.getElementById('ship-text').textContent=raw>=free?'🎉 Bepul yetkazib berish!':'Bepul yetkazishgacha yana '+fmt(free-raw);
-      document.getElementById('cart-items').innerHTML=cart.length?cart.map((i,idx)=>`<div class="cart-item"><div><b>${i.name}</b><br><span style="color:var(--muted)">${fmt(i.price)}</span></div><div class="qty-ctrl"><button onclick="chQty(${idx},-1)">−</button><b>${i.qty}</b><button onclick="chQty(${idx},1)">+</button></div></div>`).join(''):'<p style="color:var(--muted);text-align:center;margin-top:40px;">Savatcha bo\'sh</p>';
-    }
-    function toggleWish(btn,name){const i=wishes.indexOf(name);if(i>-1){wishes.splice(i,1);btn.classList.remove('is-liked');btn.textContent='♡';}else{wishes.push(name);btn.classList.add('is-liked');btn.textContent='♥';showToast('Sevimlilarga saqlandi');}localStorage.setItem('wish_1m',JSON.stringify(wishes));document.getElementById('wish-count').textContent=wishes.length;}
-    function quickView(title,price,desc){document.getElementById('m-title').textContent=title;document.getElementById('m-desc').textContent=desc;document.getElementById('m-foot').innerHTML=`<b class="price-now">${fmt(price)}</b><div style="display:flex;gap:8px;"><a href="view.html" class="btn btn--ghost btn--sm">Batafsil</a><button class="btn btn--sm" onclick="addToCart('${title}',${price});document.getElementById('info-modal').classList.remove('open')">Savatga</button></div>`;document.getElementById('info-modal').classList.add('open');}
-    function setCat(c,btn){curCat=c;document.querySelectorAll('#cat-chips .chip').forEach(x=>x.classList.remove('is-active'));btn.classList.add('is-active');applyFilters();}
-    function setPriceRange(a,b){document.getElementById('min-p').value=a;document.getElementById('max-p').value=b;applyFilters();}
-    function setView(v){document.getElementById('cat-grid').classList.toggle('is-list',v==='list');}
-    function applyFilters(){
-      const min=Number(document.getElementById('min-p').value)||0, max=Number(document.getElementById('max-p').value)||Infinity;
-      const brands=[...document.querySelectorAll('.b-chk:checked')].map(c=>c.value);
-      const sale=document.getElementById('only-sale').checked, top=document.getElementById('only-top').checked, sort=document.getElementById('sort-sel').value;
-      const grid=document.getElementById('cat-grid'), cards=[...grid.querySelectorAll('.card')];
-      cards.sort((a,b)=>sort==='asc'?a.dataset.price-b.dataset.price:sort==='desc'?b.dataset.price-a.dataset.price:sort==='rate'?b.dataset.rate-a.dataset.rate:0);
-      let vis=0;
-      cards.forEach(c=>{
-        grid.appendChild(c);
-        const p=Number(c.dataset.price), r=Number(c.dataset.rate);
-        const ok=(curCat==='all'||c.dataset.cat===curCat)&&(p>=min&&p<=max)&&(!brands.length||brands.includes(c.dataset.brand))&&(!sale||c.dataset.sale==='1')&&(!top||r>=4.9);
-        c.style.display=ok?'flex':'none'; if(ok)vis++;
-      });
-      document.getElementById('found-count').textContent=vis;
-      document.getElementById('vis-cnt').textContent=vis;
-    }
-    function resetFilters(){curCat='all';document.querySelectorAll('#cat-chips .chip').forEach((x,i)=>x.classList.toggle('is-active',i===0));document.getElementById('min-p').value='';document.getElementById('max-p').value='';document.getElementById('only-sale').checked=false;document.getElementById('only-top').checked=false;document.querySelectorAll('.b-chk').forEach(c=>c.checked=false);applyFilters();}
-    const openCart=()=>{document.getElementById('cart-bg').classList.add('open');document.getElementById('cart-drawer').classList.add('open');};
-    const closeCart=()=>{document.getElementById('cart-bg').classList.remove('open');document.getElementById('cart-drawer').classList.remove('open');};
-    document.getElementById('open-cart').onclick=openCart; document.getElementById('close-cart').onclick=closeCart; document.getElementById('cart-bg').onclick=closeCart;
-    document.getElementById('theme-toggle').onclick=()=>{const d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);};
-    renderCart();
-  </script>
+  <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>

@@ -3,10 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Qidiruv — 1market.uz</title>
+  <title>Qidiruv: festival — 1news.uz</title>
+  <meta name="description" content="1news.uz saytidan qidiruv natijalari.">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+
+  <!-- Shriftlar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Unbounded:wght@500;600;700&display=swap">
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <!-- Tanlangan mavzuni (tungi/kunduzgi) sahifa chizilishidan oldin qo'llash -->
   <script>
     try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}
   </script>
@@ -142,30 +150,6 @@
   </aside>
   <div class="toast" id="toast"></div>
 
-  <script>
-    const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+" so'm";
-    let curCat='all', cart=JSON.parse(localStorage.getItem('cart_1m')||'[]');
-    function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._id);t._id=setTimeout(()=>t.classList.remove('show'),2000);}
-    function addToCart(name,price){const it=cart.find(i=>i.name===name);if(it)it.qty++;else cart.push({name,price,qty:1});localStorage.setItem('cart_1m',JSON.stringify(cart));renderCart();showToast("Savatchaga qo'shildi");}
-    function renderCart(){document.getElementById('cart-count').textContent=cart.reduce((s,i)=>s+i.qty,0);document.getElementById('cart-total').textContent=fmt(cart.reduce((s,i)=>s+i.price*i.qty,0));document.getElementById('cart-items').innerHTML=cart.length?cart.map(i=>`<div class="cart-item"><b>${i.name} (${i.qty})</b><span>${fmt(i.price*i.qty)}</span></div>`).join(''):'<p style="color:var(--muted);text-align:center;margin-top:40px;">Savatcha bo\'sh</p>';}
-    function quickQ(w){document.getElementById('q-in').value=w;runSearch();}
-    function setCat(c,b){curCat=c;document.querySelectorAll('#cat-btns .chip').forEach(x=>x.classList.remove('is-active'));b.classList.add('is-active');runSearch();}
-    function runSearch(){
-      const v=document.getElementById('q-in').value.trim().toLowerCase();
-      let cnt=0;
-      document.querySelectorAll('#s-grid .card').forEach(c=>{
-        const ok=(!v||c.dataset.name.includes(v))&&(curCat==='all'||c.dataset.cat===curCat);
-        c.style.display=ok?'flex':'none'; if(ok)cnt++;
-      });
-      document.getElementById('q-title').innerHTML=v?`"${v}" bo'yicha natijalar (${cnt})`:`Barcha mahsulotlar (${cnt})`;
-      document.getElementById('empty-msg').style.display=cnt?'none':'block';
-    }
-    const uq=new URLSearchParams(location.search).get('q');
-    if(uq){document.getElementById('q-in').value=uq;runSearch();}
-    document.getElementById('open-cart').onclick=()=>{document.getElementById('cart-bg').classList.add('open');document.getElementById('cart-drawer').classList.add('open');};
-    document.getElementById('close-cart').onclick=document.getElementById('cart-bg').onclick=()=>{document.getElementById('cart-bg').classList.remove('open');document.getElementById('cart-drawer').classList.remove('open');};
-    document.getElementById('theme-toggle').onclick=()=>{const d=document.documentElement,n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);localStorage.setItem('theme',n);};
-    renderCart();
-  </script>
+  <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>
