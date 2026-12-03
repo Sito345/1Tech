@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from app1.models import Category, Post, Comment, Contact
+from app1.models import Category, Post, Contact
 from django.db.models import Q
 
 def category(request, slug):
