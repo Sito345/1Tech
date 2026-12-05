@@ -1,9 +1,11 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1market.uz — Zamonaviy elektronika, gadjetlar va yangiliklar portali</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap">
@@ -31,7 +33,6 @@
     .icon{width:19px;height:19px;flex-shrink:0;display:block}
     .container{width:min(1300px,100% - 32px);margin-inline:auto}
 
-    /* Buttons */
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;transition:.22s;box-shadow:0 8px 20px -6px rgba(79,70,229,.45)}
     .btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
     .btn--sm{padding:8px 14px;font-size:12.5px;border-radius:10px}
@@ -39,13 +40,11 @@
     .btn--ghost:hover{background:var(--border);transform:none}
     .btn--white{background:#fff;color:#1e1b4b;box-shadow:0 10px 24px rgba(0,0,0,.15)}
 
-    /* Topbar */
     .topbar{background:linear-gradient(90deg,#1e1b4b,#312e81,#1e3a8a);color:#e0e7ff;font-size:12.5px}
     .topbar__in{display:flex;justify-content:space-between;align-items:center;padding:8px 0;gap:12px;flex-wrap:wrap}
     .topbar__left,.topbar__right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
     .pulse{width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block;margin-right:6px;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
 
-    /* Header */
     .header{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:70}
     .header__in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
     .logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.5px;flex-shrink:0}
@@ -64,7 +63,6 @@
     .icon-btn:hover{border-color:var(--primary);transform:translateY(-1px)}
     .badge-cnt{position:absolute;top:-6px;right:-6px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--surface)}
 
-    /* Nav */
     .nav{background:var(--surface);border-bottom:1px solid var(--border)}
     .nav__list{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
     .nav__link{padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:600;white-space:nowrap;color:var(--muted);transition:.2s}
@@ -78,7 +76,6 @@
     .sec-head h2{font-size:clamp(19px,2.4vw,24px)}
     .sec-link{font-size:13.5px;font-weight:700;color:var(--primary);display:inline-flex;align-items:center;gap:6px}
 
-    /* Hero Bento */
     .hero-bento{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin-bottom:24px}
     .hero-main{background:radial-gradient(circle at 85% 20%,#6366f1,#312e81 55%,#1e1b4b);color:#fff;border-radius:26px;padding:38px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;position:relative;overflow:hidden;box-shadow:var(--shadow-hover)}
     .hero-main::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(244,63,94,.32),transparent 70%);right:-90px;bottom:-120px}
@@ -97,13 +94,11 @@
     .promo-card--glass{background:var(--surface)}
     .promo-card h3{font-size:16.5px;margin:10px 0 6px}
 
-    /* Trust Strip */
     .trust-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
     .trust-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
     .trust-ico{width:44px;height:44px;border-radius:13px;background:rgba(79,70,229,.1);color:var(--primary);display:grid;place-items:center;font-size:20px;flex-shrink:0}
     .trust-item b{display:block;font-size:13px} .trust-item span{font-size:11.5px;color:var(--muted)}
 
-    /* Categories */
     .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
     .cat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 12px;text-align:center;transition:.25s;box-shadow:var(--shadow)}
     .cat-card:hover{transform:translateY(-5px);border-color:var(--primary);box-shadow:var(--shadow-hover)}
@@ -111,15 +106,14 @@
     .cat-card b{display:block;font-size:13.5px;margin-bottom:3px}
     .cat-card span{font-size:11.5px;color:var(--muted)}
 
-    /* Flash Sale Strip */
     .flash-wrap{background:linear-gradient(135deg,rgba(244,63,94,.08),rgba(79,70,229,.08));border:1.5px solid rgba(244,63,94,.22);border-radius:24px;padding:24px}
     .flash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .flash-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow)}
-    .flash-card__img{width:92px;height:92px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;flex-shrink:0}
+    .flash-card__img{width:92px;height:92px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;flex-shrink:0;overflow:hidden;padding:6px}
+    .flash-card__img img{width:100%;height:100%;object-fit:contain}
     .stock-track{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:8px 0 4px}
     .stock-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--warn));border-radius:99px}
 
-    /* Tabs & Product Cards */
     .tabs{display:flex;gap:8px;flex-wrap:wrap}
     .tab-btn{padding:8px 16px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
     .tab-btn.is-active,.tab-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
@@ -127,8 +121,9 @@
     .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:.25s}
     .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
     .card__stage{aspect-ratio:4/3;background:linear-gradient(145deg,var(--surface-2),rgba(79,70,229,.07));position:relative;display:grid;place-items:center;padding:20px;overflow:hidden}
+    .card__stage img{width:100%;height:100%;object-fit:contain;transition:.3s}
     .card__stage svg{width:96px;height:96px;transition:.3s}
-    .card:hover .card__stage svg{transform:scale(1.08)}
+    .card:hover .card__stage img,.card:hover .card__stage svg{transform:scale(1.08)}
     .badge-tl{position:absolute;top:12px;left:12px;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#fff}
     .bg-sale{background:linear-gradient(135deg,#f43f5e,#e11d48)}
     .bg-new{background:linear-gradient(135deg,#10b981,#059669)}
@@ -141,46 +136,37 @@
     .card__meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
     .card__meta b{color:var(--warn)}
     .card__title{font-family:'Inter',sans-serif;font-size:14.5px;font-weight:700;line-height:1.4}
-    .dots{display:flex;gap:5px}
-    .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--border)}
     .inst-pill{display:inline-flex;align-self:flex-start;background:rgba(245,158,11,.14);color:#d97706;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:7px}
     [data-theme="dark"] .inst-pill{color:#fbbf24}
     .card__foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
     .price-old{display:block;font-size:11.5px;color:var(--muted);text-decoration:line-through}
     .price-now{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700}
 
-    /* Mid Feature Banner */
     .mid-banner{background:linear-gradient(120deg,#0f172a,#1e1b4b,#312e81);color:#fff;border-radius:26px;padding:34px 38px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
     .mid-banner::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.28),transparent 70%);right:10%;top:-80px}
 
-    /* Brands */
     .brands-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
     .brand-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);transition:.22s}
     .brand-card:hover{transform:translateY(-4px);border-color:var(--primary)}
-    .brand-logo{width:52px;height:52px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;font-family:'Unbounded';font-weight:800;font-size:18px;color:var(--primary);flex-shrink:0}
+    .brand-logo{width:52px;height:52px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;font-family:'Unbounded';font-weight:800;font-size:18px;color:var(--primary);flex-shrink:0;overflow:hidden}
+    .brand-logo img{width:100%;height:100%;object-fit:contain}
     .brand-card b{display:block;font-size:15px}
     .brand-card span{font-size:12px;color:var(--muted)}
 
-    /* News & Blogs */
     .blog-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px}
     .blog-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:.25s}
     .blog-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
-    .blog-card__cover{height:185px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative}
-    .cov-1{background:linear-gradient(135deg,#4f46e5,#0ea5e9)}
-    .cov-2{background:linear-gradient(135deg,#059669,#0d9488)}
-    .cov-3{background:linear-gradient(135deg,#e11d48,#f97316)}
+    .blog-card__cover{height:185px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;background:linear-gradient(135deg,#4f46e5,#0ea5e9)}
     .blog-tag{align-self:flex-start;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);padding:4px 11px;border-radius:99px;font-size:11px;font-weight:700}
     .blog-card__body{padding:18px;display:flex;flex-direction:column;flex:1;gap:10px}
     .blog-card__body h3{font-family:'Inter',sans-serif;font-size:16px;font-weight:700;line-height:1.4}
     .blog-card__body p{font-size:13.5px;color:var(--muted)}
     .blog-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
 
-    /* Newsletter */
     .news-box{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;box-shadow:var(--shadow)}
     .news-form{display:flex;gap:10px;flex-wrap:wrap}
     .news-form input{flex:1;min-width:210px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;outline:none}
 
-    /* Footer */
     .footer{background:var(--surface);border-top:1px solid var(--border);padding:46px 0 24px;margin-top:auto;font-size:13.5px;color:var(--muted)}
     .footer__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:28px;margin-bottom:30px}
     .footer h4{color:var(--text);margin-bottom:12px;font-size:14px}
@@ -189,7 +175,6 @@
     .pay-pill{padding:5px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);font-size:11.5px;font-weight:700;color:var(--text)}
     .footer__bot{border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px}
 
-    /* Modals, Drawer, Toast */
     .drawer-bg,.modal-bg{position:fixed;inset:0;background:rgba(8,12,20,.6);backdrop-filter:blur(5px);display:none;z-index:120}
     .drawer-bg.open{display:block}
     .modal-bg.open{display:grid;place-items:center;padding:16px}
@@ -215,7 +200,6 @@
 </head>
 <body>
 
-  <!-- TOPBAR -->
   <div class="topbar">
     <div class="container topbar__in">
       <div class="topbar__left">
@@ -230,27 +214,26 @@
     </div>
   </div>
 
-  <!-- HEADER -->
   <header class="header">
     <div class="container header__in">
-      <a href="index.html" class="logo"><span class="logo__mark">1</span><span>market<small>.uz</small></span></a>
+      <a href="{% url 'index' %}" class="logo"><span class="logo__mark">1</span><span>market<small>.uz</small></span></a>
 
       <div class="search-wrap">
-        <form action="search.html" method="get" class="search-box">
+        <form action="{% url 'search' %}" method="get" class="search-box">
           <svg class="icon" style="color:var(--muted)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input type="search" name="q" id="top-q" placeholder="iPhone 16, Dyson, MacBook M3, Sony qidirish..." autocomplete="off" onfocus="document.getElementById('s-drop').classList.add('open')">
           <button type="submit" class="btn btn--sm">Topish</button>
         </form>
         <div class="search-drop" id="s-drop">
           <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">OMMABOP QIDIRUVLAR</div>
-          <a href="search.html?q=Smartphone" class="search-drop__item"><span>📱 Smartphone Pro Max 16</span><b>13 990 000 so'm</b></a>
-          <a href="search.html?q=Ultrabook" class="search-drop__item"><span>💻 Ultrabook Air M3 13.6"</span><b>14 800 000 so'm</b></a>
-          <a href="search.html?q=Dyson" class="search-drop__item"><span>💨 Dyson Supersonic HD15</span><b>5 490 000 so'm</b></a>
+          <a href="{% url 'search' %}?q=Smartphone" class="search-drop__item"><span>📱 Smartphone Pro Max 16</span><b>13 990 000 so'm</b></a>
+          <a href="{% url 'search' %}?q=Ultrabook" class="search-drop__item"><span>💻 Ultrabook Air M3 13.6"</span><b>14 800 000 so'm</b></a>
+          <a href="{% url 'search' %}?q=Dyson" class="search-drop__item"><span>💨 Dyson Supersonic HD15</span><b>5 490 000 so'm</b></a>
         </div>
       </div>
 
       <div class="actions">
-        <a href="category.html" class="icon-btn" title="Sevimlilar">
+        <a href="{% url 'category_all' %}" class="icon-btn" title="Sevimlilar">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-8.5C.6 8.8 2.8 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.9 1.3-1.7 3-2.9 5.2-2.9 4 0 6.2 4.3 4.1 8-2.3 4.1-9.3 8.5-9.3 8.5z"/></svg>
           <span class="badge-cnt" id="wish-count">0</span>
         </a>
@@ -266,18 +249,17 @@
     </div>
   </header>
 
-  <!-- NAV -->
   <nav class="nav">
     <div class="container">
       <ul class="nav__list">
-        <li><a href="index.html" class="nav__link is-active">Bosh sahifa</a></li>
+        <li><a href="{% url 'index' %}" class="nav__link is-active">Bosh sahifa</a></li>
         <li><a href="#flash" class="nav__link nav__link--hot">🔥 Kun taklifi</a></li>
         <li><a href="#popular" class="nav__link">Mashhur mahsulotlar</a></li>
         <li><a href="#new-items" class="nav__link">Yangi kelganlar</a></li>
         <li><a href="#brands" class="nav__link">Ommabop brendlar</a></li>
         <li><a href="#blog" class="nav__link">Yangiliklar va blog</a></li>
-        <li><a href="category.html" class="nav__link">To'liq katalog</a></li>
-        <li><a href="contact.html" class="nav__link">Buyurtma va Aloqa</a></li>
+        <li><a href="{% url 'category_all' %}" class="nav__link">To'liq katalog</a></li>
+        <li><a href="{% url 'contact' %}" class="nav__link">Buyurtma va Aloqa</a></li>
       </ul>
     </div>
   </nav>
@@ -285,7 +267,6 @@
   <main class="main">
     <div class="container">
 
-      <!-- HERO BENTO -->
       <section class="hero-bento">
         <div class="hero-main">
           <div>
@@ -298,7 +279,7 @@
               <div class="cd-box"><b id="cd-s">18</b><span>soniya</span></div>
             </div>
             <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <a href="category.html" class="btn btn--white">Katalogga o'tish →</a>
+              <a href="{% url 'category_all' %}" class="btn btn--white">Katalogga o'tish →</a>
               <a href="#popular" class="btn" style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);box-shadow:none;">Xitlarni ko'rish</a>
             </div>
           </div>
@@ -326,7 +307,7 @@
               <h3>Hujjatlarsiz 5 daqiqada tasdiqlash</h3>
               <p style="font-size:13px;opacity:.9;">Pasport orqali 3, 6 yoki 12 oyga boshlang'ich to'lovsiz xarid qiling.</p>
             </div>
-            <a href="view.html" style="font-weight:700;font-size:13px;margin-top:14px;">Kalkulyatorni ochish →</a>
+            <a href="{% url 'view_default' %}" style="font-weight:700;font-size:13px;margin-top:14px;">Kalkulyatorni ochish →</a>
           </div>
 
           <div class="promo-card promo-card--glass">
@@ -340,7 +321,6 @@
         </div>
       </section>
 
-      <!-- TRUST BAR -->
       <section class="trust-grid">
         <div class="trust-item"><div class="trust-ico">🚀</div><div><b>2 soatda yetkazish</b><span>Toshkent shahri bo'ylab</span></div></div>
         <div class="trust-item"><div class="trust-ico">🛡️</div><div><b>100% Original</b><span>Rasmiy 12 oy kafolat</span></div></div>
@@ -349,304 +329,218 @@
         <div class="trust-item"><div class="trust-ico">🎁</div><div><b>Bonus keshbek</b><span>Har xariddan 3% ball</span></div></div>
       </section>
 
-      <!-- CATEGORIES -->
       <section class="section">
         <div class="sec-head">
           <div><span class="sec-head__sub">Katalog</span><h2>Ommabop kategoriyalar</h2></div>
-          <a href="category.html" class="sec-link">Barcha bo'limlar →</a>
+          <a href="{% url 'category_all' %}" class="sec-link">Barcha bo'limlar →</a>
         </div>
         <div class="cats">
-          <a href="category.html" class="cat-card"><div class="cat-card__ico">📱</div><b>Smartfonlar</b><span>248 model</span></a>
-          <a href="category.html" class="cat-card"><div class="cat-card__ico">💻</div><b>Noutbuklar</b><span>114 model</span></a>
-          <a href="category.html" class="cat-card"><div class="cat-card__ico">🎧</div><b>Quloqchinlar</b><span>86 model</span></a>
-          <a href="category.html" class="cat-card"><div class="cat-card__ico">⌚</div><b>Aqlli soatlar</b><span>64 model</span></a>
-          <a href="category.html" class="cat-card"><div class="cat-card__ico">💨</div><b>Go'zallik texnikasi</b><span>42 model</span></a>
-          <a href="category.html" class="cat-card"><div class="cat-card__ico">🎮</div><b>Geyming va TV</b><span>95 model</span></a>
+          {% for i in categories %}
+            <a href="{% if i.slug %}{% url 'category' i.slug %}{% else %}{% url 'category_all' %}{% endif %}" class="cat-card">
+              <div class="cat-card__ico">{{ i.icon }}</div>
+              <b>{{ i.name }}</b>
+              <span>{{ i.products.count }} model</span>
+            </a>
+          {% endfor %}
         </div>
       </section>
 
-      <!-- FLASH SALE -->
       <section class="section flash-wrap" id="flash">
         <div class="sec-head" style="margin-bottom:16px;">
           <div><span class="sec-head__sub" style="color:var(--accent);">Cheklangan miqdor</span><h2>⚡ Kun takliflari</h2></div>
-          <a href="category.html" class="sec-link" style="color:var(--accent);">Barcha aksiyalar →</a>
+          <a href="{% url 'category_all' %}" class="sec-link" style="color:var(--accent);">Barcha aksiyalar →</a>
         </div>
         <div class="flash-grid">
-          <div class="flash-card">
-            <div class="flash-card__img"><svg viewBox="0 0 80 80" style="width:54px;height:54px;"><path d="M18 44a22 22 0 0 1 44 0" fill="none" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/><rect x="12" y="40" width="12" height="22" rx="6" fill="#0f172a"/><rect x="56" y="40" width="12" height="22" rx="6" fill="#0f172a"/></svg></div>
-            <div style="flex:1">
-              <span style="font-size:11px;font-weight:700;color:var(--accent);">−25% CHEGIRMA</span>
-              <h3 style="font-family:'Inter';font-size:14px;margin:2px 0;">Sony WH-1000XM5 ANC</h3>
-              <b class="price-now" style="font-size:14px;">3 450 000 so'm</b>
-              <div class="stock-track"><div class="stock-fill" style="width:78%"></div></div>
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);">
-                <span>Qoldi: 4 dona</span>
-                <button class="btn btn--sm" onclick="addToCart('Sony WH-1000XM5',3450000)">Olish</button>
+          {% for i in flash_products %}
+            <div class="flash-card">
+              <div class="flash-card__img">
+                {% if i.image %}
+                  <img src="{{ i.image.url }}" alt="{{ i.title }}" loading="lazy">
+                {% else %}
+                  <svg viewBox="0 0 80 80" style="width:54px;height:54px;"><rect x="18" y="14" width="44" height="52" rx="8" fill="#1e293b"/><rect x="22" y="18" width="36" height="44" rx="5" fill="#38bdf8"/></svg>
+                {% endif %}
+              </div>
+              <div style="flex:1">
+                {% if i.get_discount %}
+                  <span style="font-size:11px;font-weight:700;color:var(--accent);">−{{ i.get_discount }}% CHEGIRMA</span>
+                {% endif %}
+                <h3 style="font-family:'Inter';font-size:14px;margin:2px 0;">
+                  <a href="{% if i.slug %}{% url 'view' i.slug %}{% else %}{% url 'view_default' %}{% endif %}">{{ i.title }}</a>
+                </h3>
+                <b class="price-now" style="font-size:14px;">{{ i.price }} so'm</b>
+                <div class="stock-track"><div class="stock-fill" style="width:78%"></div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);">
+                  <span>Cheklangan</span>
+                  <button type="button" class="btn btn--sm" data-name="{{ i.title }}" data-price="{{ i.price }}" onclick="addCartBtn(this)">Olish</button>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div class="flash-card">
-            <div class="flash-card__img"><svg viewBox="0 0 80 80" style="width:54px;height:54px;"><rect x="18" y="14" width="44" height="52" rx="8" fill="#1e293b"/><rect x="22" y="18" width="36" height="44" rx="5" fill="#38bdf8"/></svg></div>
-            <div style="flex:1">
-              <span style="font-size:11px;font-weight:700;color:var(--accent);">−18% CHEGIRMA</span>
-              <h3 style="font-family:'Inter';font-size:14px;margin:2px 0;">iPad Air M2 11" 128GB</h3>
-              <b class="price-now" style="font-size:14px;">7 190 000 so'm</b>
-              <div class="stock-track"><div class="stock-fill" style="width:60%"></div></div>
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);">
-                <span>Qoldi: 7 dona</span>
-                <button class="btn btn--sm" onclick="addToCart('iPad Air M2 11',7190000)">Olish</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="flash-card">
-            <div class="flash-card__img"><svg viewBox="0 0 80 80" style="width:54px;height:54px;"><rect x="30" y="10" width="20" height="60" rx="5" fill="#475569"/><rect x="22" y="22" width="36" height="36" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/></svg></div>
-            <div style="flex:1">
-              <span style="font-size:11px;font-weight:700;color:var(--accent);">−22% CHEGIRMA</span>
-              <h3 style="font-family:'Inter';font-size:14px;margin:2px 0;">Galaxy Watch 7 44mm</h3>
-              <b class="price-now" style="font-size:14px;">2 890 000 so'm</b>
-              <div class="stock-track"><div class="stock-fill" style="width:85%"></div></div>
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);">
-                <span>Qoldi: 3 dona</span>
-                <button class="btn btn--sm" onclick="addToCart('Galaxy Watch 7',2890000)">Olish</button>
-              </div>
-            </div>
-          </div>
+          {% endfor %}
         </div>
       </section>
 
-      <!-- MASHHUR MAHSULOTLAR -->
       <section class="section" id="popular">
         <div class="sec-head">
           <div><span class="sec-head__sub">Xaridorlar tanlovi</span><h2>Mashhur mahsulotlar</h2></div>
           <div class="tabs" id="pop-tabs">
             <button type="button" class="tab-btn is-active" onclick="filterPop('all',this)">Barchasi</button>
-            <button type="button" class="tab-btn" onclick="filterPop('phone',this)">Smartfonlar</button>
-            <button type="button" class="tab-btn" onclick="filterPop('laptop',this)">Noutbuklar</button>
-            <button type="button" class="tab-btn" onclick="filterPop('gadget',this)">Gadjetlar</button>
+            {% for i in categories|slice:":3" %}
+              <button type="button" class="tab-btn" data-cat="{{ i.slug }}" onclick="filterPop(this.dataset.cat,this)">{{ i.name }}</button>
+            {% endfor %}
           </div>
         </div>
 
         <div class="grid-4" id="pop-grid">
-          <article class="card" data-cat="phone">
-            <div class="card__stage">
-              <span class="badge-tl bg-sale">−15%</span>
-              <div class="stage-actions">
-                <button type="button" class="mini-act" onclick="toggleWish(this,'Smartphone Pro Max 16')" title="Sevimli">♡</button>
-                <button type="button" class="mini-act" onclick="quickView('Smartphone Pro Max 16 Titanium, 256GB',13990000,'6.9 dyuymli Super Retina OLED 120Hz, 48MP uchlik kamera va titan korpus.')" title="Tezkor ko'rish">👁</button>
+          {% for i in popular_products %}
+            <article class="card" data-cat="{% if i.category %}{{ i.category.slug }}{% endif %}">
+              <div class="card__stage">
+                {% if i.get_discount %}
+                  <span class="badge-tl bg-sale">−{{ i.get_discount }}%</span>
+                {% elif i.is_popular %}
+                  <span class="badge-tl bg-hit">Top sotuv</span>
+                {% endif %}
+                <div class="stage-actions">
+                  <button type="button" class="mini-act" data-name="{{ i.title }}" onclick="toggleWishBtn(this)" title="Sevimli">♡</button>
+                  <button type="button" class="mini-act"
+                    data-name="{{ i.title }}"
+                    data-price="{{ i.price }}"
+                    data-desc="{{ i.short_description }}"
+                    data-url="{% if i.slug %}{% url 'view' i.slug %}{% else %}{% url 'view_default' %}{% endif %}"
+                    onclick="openQuickView(this)" title="Tezkor ko'rish">👁</button>
+                </div>
+                <a href="{% if i.slug %}{% url 'view' i.slug %}{% else %}{% url 'view_default' %}{% endif %}" style="width:100%;height:100%;display:grid;place-items:center;">
+                  {% if i.image %}
+                    <img src="{{ i.image.url }}" alt="{{ i.title }}" loading="lazy">
+                  {% else %}
+                    <svg viewBox="0 0 100 100"><rect x="28" y="8" width="44" height="84" rx="9" fill="#1e293b"/><rect x="31" y="11" width="38" height="78" rx="7" fill="url(#gHero)"/></svg>
+                  {% endif %}
+                </a>
               </div>
-              <a href="view.html"><svg viewBox="0 0 100 100"><rect x="28" y="8" width="44" height="84" rx="9" fill="#1e293b" stroke="#64748b" stroke-width="2"/><rect x="31" y="11" width="38" height="78" rx="7" fill="url(#gHero)"/></svg></a>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span><b>★ 4.9</b> (142 sharh)</span><div class="dots"><i class="dot" style="background:#1e293b"></i><i class="dot" style="background:#cbd5e1"></i><i class="dot" style="background:#d97706"></i></div></div>
-              <h3 class="card__title"><a href="view.html">Smartphone Pro Max 16, 256GB Titanium</a></h3>
-              <span class="inst-pill">1 165 000 so'm × 12 oy</span>
-              <div class="card__foot"><div><span class="price-old">16 500 000</span><span class="price-now">13 990 000 so'm</span></div><button class="btn btn--sm" onclick="addToCart('Smartphone Pro Max 16',13990000)">Savatga</button></div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="laptop">
-            <div class="card__stage">
-              <span class="badge-tl bg-hit">Top sotuv</span>
-              <div class="stage-actions">
-                <button type="button" class="mini-act" onclick="toggleWish(this,'Ultrabook Air M3 13.6')">♡</button>
-                <button type="button" class="mini-act" onclick="quickView('Ultrabook Air M3 13.6, 16/512GB',14800000,'M3 chip, 18 soatgacha avtonom ishlash, yengil alyuminiy korpus.')" title="Tezkor ko'rish">👁</button>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span><b>👁 {{ i.view_count }}</b> ko'rilgan</span>
+                  <span>{% if i.brand %}{{ i.brand.name }}{% endif %}</span>
+                </div>
+                <h3 class="card__title">
+                  <a href="{% if i.slug %}{% url 'view' i.slug %}{% else %}{% url 'view_default' %}{% endif %}">{{ i.title }}</a>
+                </h3>
+                <span class="inst-pill">{{ i.get_monthly }} so'm × 12 oy</span>
+                <div class="card__foot">
+                  <div>
+                    {% if i.old_price and i.old_price > i.price %}
+                      <span class="price-old">{{ i.old_price }}</span>
+                    {% endif %}
+                    <span class="price-now">{{ i.price }} so'm</span>
+                  </div>
+                  <button type="button" class="btn btn--sm" data-name="{{ i.title }}" data-price="{{ i.price }}" onclick="addCartBtn(this)">Savatga</button>
+                </div>
               </div>
-              <a href="view.html"><svg viewBox="0 0 100 100"><rect x="14" y="20" width="72" height="48" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="2"/><rect x="18" y="24" width="64" height="40" rx="3" fill="#4f46e5"/><path d="M6 72h88l-5 8H11z" fill="#94a3b8"/></svg></a>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span><b>★ 4.9</b> (76 sharh)</span><div class="dots"><i class="dot" style="background:#0f172a"></i><i class="dot" style="background:#e2e8f0"></i></div></div>
-              <h3 class="card__title"><a href="view.html">Ultrabook Air M3 13.6", 16/512GB Midnight</a></h3>
-              <span class="inst-pill">1 233 000 so'm × 12 oy</span>
-              <div class="card__foot"><div><span class="price-now">14 800 000 so'm</span></div><button class="btn btn--sm" onclick="addToCart('Ultrabook Air M3',14800000)">Savatga</button></div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="phone">
-            <div class="card__stage">
-              <span class="badge-tl bg-sale">−12%</span>
-              <div class="stage-actions">
-                <button type="button" class="mini-act" onclick="toggleWish(this,'Galaxy S25 Ultra 5G')">♡</button>
-                <button type="button" class="mini-act" onclick="quickView('Galaxy S25 Ultra 5G, 12/512GB',12450000,'200MP AI kamera, ichki S-Pen stilus va 5000 mA·soat batareya.')">👁</button>
-              </div>
-              <a href="view.html"><svg viewBox="0 0 100 100"><rect x="28" y="8" width="44" height="84" rx="5" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/><rect x="31" y="11" width="38" height="78" rx="3" fill="#0ea5e9"/></svg></a>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span><b>★ 4.8</b> (89 sharh)</span><div class="dots"><i class="dot" style="background:#475569"></i><i class="dot" style="background:#0f172a"></i></div></div>
-              <h3 class="card__title"><a href="view.html">Galaxy S25 Ultra 5G, 12/512GB Gray</a></h3>
-              <span class="inst-pill">1 037 500 so'm × 12 oy</span>
-              <div class="card__foot"><div><span class="price-old">14 150 000</span><span class="price-now">12 450 000 so'm</span></div><button class="btn btn--sm" onclick="addToCart('Galaxy S25 Ultra',12450000)">Savatga</button></div>
-            </div>
-          </article>
-
-          <article class="card" data-cat="gadget">
-            <div class="card__stage">
-              <span class="badge-tl bg-sale">−20%</span>
-              <div class="stage-actions">
-                <button type="button" class="mini-act" onclick="toggleWish(this,'Dyson Supersonic HD15')">♡</button>
-                <button type="button" class="mini-act" onclick="quickView('Dyson Supersonic HD15 Original',5490000,'Sochni qizdirmasdan tez quritish va 4 ta magnitli nasadka.')">👁</button>
-              </div>
-              <a href="view.html"><svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="20" fill="#1e293b" stroke="#f43f5e" stroke-width="4"/><circle cx="50" cy="36" r="9" fill="#0f172a"/><rect x="44" y="54" width="12" height="36" rx="5" fill="#475569"/></svg></a>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span><b>★ 5.0</b> (204 sharh)</span><div class="dots"><i class="dot" style="background:#f43f5e"></i><i class="dot" style="background:#38bdf8"></i></div></div>
-              <h3 class="card__title"><a href="view.html">Dyson Supersonic HD15 Fen, Nickel/Copper</a></h3>
-              <span class="inst-pill">457 500 so'm × 12 oy</span>
-              <div class="card__foot"><div><span class="price-old">6 850 000</span><span class="price-now">5 490 000 so'm</span></div><button class="btn btn--sm" onclick="addToCart('Dyson Supersonic HD15',5490000)">Savatga</button></div>
-            </div>
-          </article>
+            </article>
+          {% endfor %}
         </div>
       </section>
 
-      <!-- YANGI MAHSULOTLAR -->
       <section class="section" id="new-items">
         <div class="sec-head">
           <div><span class="sec-head__sub">Yangi kelganlar</span><h2>Yangi mahsulotlar</h2></div>
-          <a href="category.html" class="sec-link">Barchasini ko'rish →</a>
+          <a href="{% url 'category_all' %}" class="sec-link">Barchasini ko'rish →</a>
         </div>
         <div class="grid-4">
-          <article class="card">
-            <div class="card__stage"><span class="badge-tl bg-new">Yangi</span>
-              <a href="view.html"><svg viewBox="0 0 100 100"><rect x="14" y="20" width="72" height="48" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="2"/><rect x="18" y="24" width="64" height="40" rx="3" fill="#059669"/><path d="M6 72h88l-5 8H11z" fill="#64748b"/></svg></a>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span><b>★ 4.9</b> (18 sharh)</span><span>ASUS ROG</span></div>
-              <h3 class="card__title"><a href="view.html">ASUS ROG Zephyrus G16 OLED, RTX 4070</a></h3>
-              <span class="inst-pill">1 740 000 so'm × 12 oy</span>
-              <div class="card__foot"><div><span class="price-now">20 900 000 so'm</span></div><button class="btn btn--sm" onclick="addToCart('ASUS ROG Zephyrus G16',20900000)">Savatga</button></div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__stage"><span class="badge-tl bg-new">Yangi</span>
-              <a href="view.html"><svg viewBox="0 0 100 100"><rect x="28" y="8" width="44" height="84" rx="8" fill="#1e293b"/><rect x="31" y="11" width="38" height="78" rx="6" fill="#10b981"/></svg></a>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span><b>★ 4.8</b> (31 sharh)</span><span>Xiaomi</span></div>
-              <h3 class="card__title"><a href="view.html">Xiaomi 15 Pro Leica Camera, 16/512GB</a></h3>
-              <span class="inst-pill">825 000 so'm × 12 oy</span>
-              <div class="card__foot"><div><span class="price-now">9 900 000 so'm</span></div><button class="btn btn--sm" onclick="addToCart('Xiaomi 15 Pro',9900000)">Savatga</button></div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__stage"><span class="badge-tl bg-new">Yangi</span>
-              <a href="view.html"><svg viewBox="0 0 100 100"><rect x="16" y="34" width="68" height="34" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/><circle cx="32" cy="51" r="7" fill="#38bdf8"/><circle cx="68" cy="51" r="7" fill="#f43f5e"/></svg></a>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span><b>★ 5.0</b> (54 sharh)</span><span>Sony</span></div>
-              <h3 class="card__title"><a href="view.html">PlayStation 5 Pro 2TB SSD + DualSense</a></h3>
-              <span class="inst-pill">790 000 so'm × 12 oy</span>
-              <div class="card__foot"><div><span class="price-now">9 480 000 so'm</span></div><button class="btn btn--sm" onclick="addToCart('PlayStation 5 Pro',9480000)">Savatga</button></div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__stage"><span class="badge-tl bg-new">Yangi</span>
-              <a href="view.html"><svg viewBox="0 0 100 100"><rect x="38" y="10" width="24" height="80" rx="6" fill="#475569"/><rect x="28" y="25" width="44" height="50" rx="13" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/><circle cx="50" cy="50" r="12" fill="none" stroke="#f59e0b" stroke-width="2.5"/></svg></a>
-            </div>
-            <div class="card__body">
-              <div class="card__meta"><span><b>★ 4.9</b> (41 sharh)</span><span>Apple</span></div>
-              <h3 class="card__title"><a href="view.html">Watch Ultra 2 Black Titanium, Milanese</a></h3>
-              <span class="inst-pill">875 000 so'm × 12 oy</span>
-              <div class="card__foot"><div><span class="price-now">10 500 000 so'm</span></div><button class="btn btn--sm" onclick="addToCart('Watch Ultra 2',10500000)">Savatga</button></div>
-            </div>
-          </article>
+          {% for i in new_products %}
+            <article class="card">
+              <div class="card__stage">
+                <span class="badge-tl bg-new">Yangi</span>
+                <a href="{% if i.slug %}{% url 'view' i.slug %}{% else %}{% url 'view_default' %}{% endif %}" style="width:100%;height:100%;display:grid;place-items:center;">
+                  {% if i.image %}
+                    <img src="{{ i.image.url }}" alt="{{ i.title }}" loading="lazy">
+                  {% else %}
+                    <svg viewBox="0 0 100 100"><rect x="28" y="8" width="44" height="84" rx="8" fill="#1e293b"/><rect x="31" y="11" width="38" height="78" rx="6" fill="#10b981"/></svg>
+                  {% endif %}
+                </a>
+              </div>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span><b>👁 {{ i.view_count }}</b> ko'rilgan</span>
+                  <span>{% if i.brand %}{{ i.brand.name }}{% endif %}</span>
+                </div>
+                <h3 class="card__title">
+                  <a href="{% if i.slug %}{% url 'view' i.slug %}{% else %}{% url 'view_default' %}{% endif %}">{{ i.title }}</a>
+                </h3>
+                <span class="inst-pill">{{ i.get_monthly }} so'm × 12 oy</span>
+                <div class="card__foot">
+                  <div><span class="price-now">{{ i.price }} so'm</span></div>
+                  <button type="button" class="btn btn--sm" data-name="{{ i.title }}" data-price="{{ i.price }}" onclick="addCartBtn(this)">Savatga</button>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
         </div>
       </section>
 
-      <!-- MID BANNER -->
       <section class="section mid-banner">
         <div style="max-width:600px;position:relative;z-index:2;">
           <span style="display:inline-block;background:rgba(56,189,248,.2);color:#7dd3fc;padding:5px 12px;border-radius:99px;font-size:11.5px;font-weight:700;margin-bottom:10px;">TRADE-IN DASTURI</span>
           <h2 style="font-size:clamp(20px,2.6vw,28px);margin-bottom:8px;">Eski smartfoningizni bering — yangisini chegirma bilan oling!</h2>
           <p style="color:#cbd5e1;font-size:14px;">Do'konlarimizda qurilmangizni 15 daqiqada baholab, yangi model narxidan chegirib beramiz.</p>
         </div>
-        <a href="contact.html" class="btn btn--white" style="position:relative;z-index:2;">Baholashga yozilish →</a>
+        <a href="{% url 'contact' %}" class="btn btn--white" style="position:relative;z-index:2;">Baholashga yozilish →</a>
       </section>
 
-      <!-- OMMABOP BRENDLAR -->
       <section class="section" id="brands">
         <div class="sec-head">
           <div><span class="sec-head__sub">Rasmiy hamkorlar</span><h2>Ommabop brendlar</h2></div>
-          <a href="category.html" class="sec-link">Barcha brendlar →</a>
+          <a href="{% url 'category_all' %}" class="sec-link">Barcha brendlar →</a>
         </div>
         <div class="brands-grid">
-          <a href="category.html" class="brand-card"><div class="brand-logo"></div><div><b>Apple</b><span>142 ta original mahsulot</span></div></a>
-          <a href="category.html" class="brand-card"><div class="brand-logo">S</div><div><b>Samsung</b><span>198 ta original mahsulot</span></div></a>
-          <a href="category.html" class="brand-card"><div class="brand-logo" style="color:var(--warn)">mi</div><div><b>Xiaomi</b><span>215 ta original mahsulot</span></div></a>
-          <a href="category.html" class="brand-card"><div class="brand-logo" style="color:#0ea5e9">SN</div><div><b>Sony</b><span>74 ta audio va geyming</span></div></a>
-          <a href="category.html" class="brand-card"><div class="brand-logo" style="color:var(--accent)">AS</div><div><b>ASUS ROG</b><span>63 ta o'yin noutbuklari</span></div></a>
-          <a href="category.html" class="brand-card"><div class="brand-logo" style="color:#10b981">Dy</div><div><b>Dyson</b><span>28 ta premium texnika</span></div></a>
-          <a href="category.html" class="brand-card"><div class="brand-logo" style="color:#e11d48">LG</div><div><b>LG Electronics</b><span>91 ta OLED TV va texnika</span></div></a>
-          <a href="category.html" class="brand-card"><div class="brand-logo" style="color:#6366f1">Ln</div><div><b>Lenovo</b><span>84 ta biznes noutbuklari</span></div></a>
+          {% for i in brands %}
+            <a href="{% url 'category_all' %}?brand={{ i.slug }}" class="brand-card">
+              <div class="brand-logo">
+                {% if i.image %}
+                  <img src="{{ i.image.url }}" alt="{{ i.name }}">
+                {% else %}
+                  {{ i.name|slice:":2"|upper }}
+                {% endif %}
+              </div>
+              <div><b>{{ i.name }}</b><span>{{ i.products.count }} ta mahsulot</span></div>
+            </a>
+          {% endfor %}
         </div>
       </section>
 
-      <!-- YANGILIKLAR VA BLOGLAR -->
       <section class="section" id="blog">
         <div class="sec-head">
           <div><span class="sec-head__sub">Jurnal va sharhlar</span><h2>Yangiliklar va bloglar</h2></div>
           <a href="#blog" class="sec-link">Barcha maqolalar →</a>
         </div>
         <div class="blog-grid">
-          <article class="blog-card">
-            <div class="blog-card__cover cov-1">
-              <span class="blog-tag">Katta taqqoslash</span>
-              <div style="font-family:'Unbounded';font-size:20px;line-height:1.25;">2026-yilning eng yaxshi flagman kameralari</div>
-            </div>
-            <div class="blog-card__body">
-              <h3>Smartfon tanlashda nimaga e'tibor berish kerak: kamera, protsessor yoki batareya?</h3>
-              <p>Mutaxassislarimiz tungi suratga olish, 5x optik zum va 4K 120fps video sifatini real sharoitda sinovdan o'tkazishdi.</p>
-              <div class="blog-foot">
-                <span>03.12.2026 · 5 daq o'qish</span>
-                <button type="button" class="btn btn--sm btn--ghost" onclick="openBlog('2026-yilning eng yaxshi flagman kameralari','Smartfon kamerasi tanlashda faqat megapiksel soni hal qiluvchi emas. Sensor o\'lchami, diafragma (f/1.6) va optik barqarorlashtirish (OIS) tungi suratlar sifatini belgilaydi. Testlarimizda 16 Pro Max va S25 Ultra video barqarorlik bo\'yicha yetakchilik qildi.')">O'qish →</button>
+          {% for i in posts %}
+            <article class="blog-card">
+              <div class="blog-card__cover">
+                <span class="blog-tag">Yangilik</span>
+                <div style="font-family:'Unbounded';font-size:18px;line-height:1.25;">{{ i.title }}</div>
               </div>
-            </div>
-          </article>
-
-          <article class="blog-card">
-            <div class="blog-card__cover cov-2">
-              <span class="blog-tag">Qo'llanma</span>
-              <div style="font-family:'Unbounded';font-size:18px;line-height:1.25;">Dasturchi va dizayner uchun noutbuk</div>
-            </div>
-            <div class="blog-card__body">
-              <h3>M3 chipli ultrabuk yoki Windows o'yin noutbuki — qay biri ma'qul?</h3>
-              <p>Avtonom ishlash vaqti, ekran rang uzatishi va sovutish tizimi bo'yicha to'liq tahlil.</p>
-              <div class="blog-foot">
-                <span>01.12.2026 · 4 daq o'qish</span>
-                <button type="button" class="btn btn--sm btn--ghost" onclick="openBlog('Dasturchi va dizayner uchun noutbuk tanlash','Agar sizga safarlarda 15–18 soat zaryadsiz ishlaydigan jim noutbuk kerak bo\'lsa, Ultrabook M3 eng to\'g\'ri tanlov. 3D grafika va og\'ir o\'yinlar uchun esa RTX 4070 grafikali ASUS ROG seriyasi ustunlik beradi.')">O'qish →</button>
+              <div class="blog-card__body">
+                <h3>{{ i.title }}</h3>
+                <p>{{ i.short_description|truncatewords:20 }}</p>
+                <div class="blog-foot">
+                  <span>{{ i.get_created }} · 👁 {{ i.view_count }}</span>
+                  <button type="button" class="btn btn--sm btn--ghost" data-title="{{ i.title }}" data-text="{{ i.description }}" onclick="openBlogBtn(this)">O'qish →</button>
+                </div>
               </div>
-            </div>
-          </article>
-
-          <article class="blog-card">
-            <div class="blog-card__cover cov-3">
-              <span class="blog-tag">Yangilik</span>
-              <div style="font-family:'Unbounded';font-size:18px;line-height:1.25;">1market.uz yangi shourumi ochildi</div>
-            </div>
-            <div class="blog-card__body">
-              <h3>Toshkent markazida 24/7 olib ketish punkti va ekspress servis ishga tushdi</h3>
-              <p>Endi buyurtmalarni atigi 15 daqiqa ichida do'konning o'zidan tekshirib olib ketishingiz mumkin.</p>
-              <div class="blog-foot">
-                <span>28.11.2026 · 3 daq o'qish</span>
-                <button type="button" class="btn btn--sm btn--ghost" onclick="openBlog('Toshkent markazida yangi shourum va ekspress servis','Amir Temur shoh ko\'chasi 45-uyda joylashgan yangi shourumimizda barcha flagman gadjetlarni jonli sinab ko\'rish, Trade-In orqali almashtirish va 15 daqiqada muddatli to\'lovni rasmiylashtirish mumkin.')">O'qish →</button>
-              </div>
-            </div>
-          </article>
+            </article>
+          {% endfor %}
         </div>
       </section>
 
-      <!-- NEWSLETTER -->
       <section class="section news-box">
         <div>
           <span class="sec-head__sub">Yopiq chegirmalar</span>
           <h2 style="font-size:22px;margin-bottom:8px;">Yangi kelgan tovarlar va maxsus promokodlarni birinchi bo'lib oling</h2>
           <p style="font-size:14px;color:var(--muted);">Haftada bir marta eng qaynoq aksiyalar va texno-yangiliklarni yuboramiz. Spam yo'q.</p>
         </div>
-        <form class="news-form" onsubmit="event.preventDefault();showToast('Rahmat! −10% kupon pochtangizga yuborildi.');this.reset();">
-          <input type="email" placeholder="Email manzilingizni kiriting..." required>
+        <form action="{% url 'index' %}" method="post" class="news-form">
+          {% csrf_token %}
+          <input type="email" name="email" placeholder="Email manzilingizni kiriting..." required>
           <button type="submit" class="btn">Obuna bo'lish</button>
         </form>
       </section>
@@ -654,12 +548,11 @@
     </div>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">
         <div>
-          <a href="index.html" class="logo" style="margin-bottom:12px;"><span class="logo__mark">1</span><span>market<small>.uz</small></span></a>
+          <a href="{% url 'index' %}" class="logo" style="margin-bottom:12px;"><span class="logo__mark">1</span><span>market<small>.uz</small></span></a>
           <p>O'zbekistondagi rasmiy kafolatli elektronika, noutbuklar va aqlli gadjetlar internet-magazini.</p>
           <div class="pay-pills">
             <span class="pay-pill">Click</span>
@@ -672,21 +565,20 @@
         <div>
           <h4>Katalog</h4>
           <ul>
-            <li><a href="category.html">Smartfonlar</a></li>
-            <li><a href="category.html">Noutbuklar</a></li>
-            <li><a href="category.html">Audio va Quloqchinlar</a></li>
-            <li><a href="category.html">Aqlli soatlar</a></li>
-            <li><a href="category.html">Chegirmalar</a></li>
+            <li><a href="{% url 'category_all' %}">Barcha mahsulotlar</a></li>
+            {% for i in categories|slice:":4" %}
+              <li><a href="{% if i.slug %}{% url 'category' i.slug %}{% else %}{% url 'category_all' %}{% endif %}">{{ i.name }}</a></li>
+            {% endfor %}
           </ul>
         </div>
         <div>
           <h4>Xaridorlarga</h4>
           <ul>
-            <li><a href="contact.html">Yetkazib berish shartlari</a></li>
-            <li><a href="contact.html">0% Muddatli to'lov</a></li>
-            <li><a href="contact.html">Kafolat va qaytarish</a></li>
+            <li><a href="{% url 'contact' %}">Yetkazib berish shartlari</a></li>
+            <li><a href="{% url 'contact' %}">0% Muddatli to'lov</a></li>
+            <li><a href="{% url 'contact' %}">Kafolat va qaytarish</a></li>
             <li><a href="#blog">Yangiliklar va blog</a></li>
-            <li><a href="contact.html">Biz bilan aloqa</a></li>
+            <li><a href="{% url 'contact' %}">Biz bilan aloqa</a></li>
           </ul>
         </div>
         <div>
@@ -701,7 +593,6 @@
     </div>
   </footer>
 
-  <!-- SAVATCHA DRAWER -->
   <div class="drawer-bg" id="cart-bg"></div>
   <aside class="drawer" id="cart-drawer">
     <div class="drawer__head">
@@ -721,11 +612,10 @@
       <div style="display:flex;justify-content:space-between;margin-bottom:14px;font-weight:800;font-size:16px;">
         <span>Jami:</span><span id="cart-total">0 so'm</span>
       </div>
-      <a href="contact.html" class="btn" style="width:100%;">Buyurtmani rasmiylashtirish →</a>
+      <a href="{% url 'contact' %}" class="btn" style="width:100%;">Buyurtmani rasmiylashtirish →</a>
     </div>
   </aside>
 
-  <!-- TEZKOR KO'RISH / BLOG MODAL -->
   <div class="modal-bg" id="info-modal" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal">
       <button type="button" class="icon-btn" style="position:absolute;top:16px;right:16px;height:34px;min-width:34px;padding:0;" onclick="document.getElementById('info-modal').classList.remove('open')">✕</button>
@@ -739,79 +629,153 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + " so'm";
+    const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
     let cart = JSON.parse(localStorage.getItem('cart_1m') || '[]');
     let wishes = JSON.parse(localStorage.getItem('wish_1m') || '[]');
     let promoRate = Number(localStorage.getItem('promo_1m') || 0);
 
-    function showToast(msg){
+    function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      clearTimeout(t._id); t._id = setTimeout(()=>t.classList.remove('show'), 2200);
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._id);
+      t._id = setTimeout(() => t.classList.remove('show'), 2200);
     }
-    function saveCart(){ localStorage.setItem('cart_1m', JSON.stringify(cart)); renderCart(); }
-    function addToCart(name, price){
-      const it = cart.find(i => i.name === name);
-      if(it) it.qty++; else cart.push({name, price, qty:1});
-      saveCart(); showToast("Savatchaga qo'shildi: " + name);
-    }
-    function chQty(idx, d){ cart[idx].qty += d; if(cart[idx].qty <= 0) cart.splice(idx,1); saveCart(); }
-    function applyPromo(){
-      const v = document.getElementById('promo-in').value.trim().toUpperCase();
-      if(v === 'SALE10'){ promoRate = 0.1; localStorage.setItem('promo_1m','0.1'); showToast('SALE10: 10% chegirma qo\'llandi!'); }
-      else { promoRate = 0; localStorage.setItem('promo_1m','0'); showToast('Bunday promokod topilmadi'); }
+
+    function saveCart() {
+      localStorage.setItem('cart_1m', JSON.stringify(cart));
       renderCart();
     }
-    function renderCart(){
-      const cnt = cart.reduce((s,i)=>s+i.qty, 0);
-      const raw = cart.reduce((s,i)=>s+i.price*i.qty, 0);
+
+    function addToCart(name, price) {
+      const it = cart.find(i => i.name === name);
+      if (it) it.qty++;
+      else cart.push({ name: name, price: Number(price), qty: 1 });
+      saveCart();
+      showToast("Savatchaga qo'shildi: " + name);
+    }
+
+    function addCartBtn(btn) {
+      addToCart(btn.dataset.name, Number(btn.dataset.price));
+    }
+
+    function chQty(idx, d) {
+      cart[idx].qty += d;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+    }
+
+    function applyPromo() {
+      const v = document.getElementById('promo-in').value.trim().toUpperCase();
+      if (v === 'SALE10') {
+        promoRate = 0.1;
+        localStorage.setItem('promo_1m', '0.1');
+        showToast("SALE10: 10% chegirma qo'llandi!");
+      } else {
+        promoRate = 0;
+        localStorage.setItem('promo_1m', '0');
+        showToast('Bunday promokod topilmadi');
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const cnt = cart.reduce((s, i) => s + i.qty, 0);
+      const raw = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const tot = raw * (1 - promoRate);
       document.getElementById('cart-count').textContent = cnt;
       document.getElementById('wish-count').textContent = wishes.length;
       document.getElementById('cart-total').textContent = fmt(tot) + (promoRate ? ' (−10%)' : '');
-      const free = 500000, pct = Math.min(100, (raw/free)*100);
+      const free = 500000;
+      const pct = Math.min(100, (raw / free) * 100);
       document.getElementById('ship-fill').style.width = pct + '%';
       document.getElementById('ship-text').textContent = raw >= free ? '🎉 Sizga bepul yetkazib berish taqdim etildi!' : 'Bepul yetkazishgacha yana ' + fmt(free - raw);
       document.getElementById('cart-items').innerHTML = cart.length
-        ? cart.map((i,idx)=>`<div class="cart-item"><div><b>${i.name}</b><br><span style="color:var(--muted)">${fmt(i.price)}</span></div><div class="qty-ctrl"><button onclick="chQty(${idx},-1)">−</button><b>${i.qty}</b><button onclick="chQty(${idx},1)">+</button></div></div>`).join('')
+        ? cart.map((i, idx) => '<div class="cart-item"><div><b>' + i.name + '</b><br><span style="color:var(--muted)">' + fmt(i.price) + '</span></div><div class="qty-ctrl"><button onclick="chQty(' + idx + ',-1)">−</button><b>' + i.qty + '</b><button onclick="chQty(' + idx + ',1)">+</button></div></div>').join('')
         : '<p style="color:var(--muted);text-align:center;margin-top:44px;">Savatcha hozircha bo\'sh</p>';
     }
-    function toggleWish(btn, name){
+
+    function toggleWishBtn(btn) {
+      const name = btn.dataset.name;
       const i = wishes.indexOf(name);
-      if(i > -1){ wishes.splice(i,1); btn.classList.remove('is-liked'); btn.textContent = '♡'; }
-      else { wishes.push(name); btn.classList.add('is-liked'); btn.textContent = '♥'; showToast('Sevimlilarga saqlandi'); }
+      if (i > -1) {
+        wishes.splice(i, 1);
+        btn.classList.remove('is-liked');
+        btn.textContent = '♡';
+      } else {
+        wishes.push(name);
+        btn.classList.add('is-liked');
+        btn.textContent = '♥';
+        showToast('Sevimlilarga saqlandi');
+      }
       localStorage.setItem('wish_1m', JSON.stringify(wishes));
       document.getElementById('wish-count').textContent = wishes.length;
     }
-    function filterPop(cat, btn){
-      document.querySelectorAll('#pop-tabs .tab-btn').forEach(b=>b.classList.remove('is-active'));
+
+    function filterPop(cat, btn) {
+      document.querySelectorAll('#pop-tabs .tab-btn').forEach(b => b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      document.querySelectorAll('#pop-grid .card').forEach(c=>{ c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none'; });
+      document.querySelectorAll('#pop-grid .card').forEach(c => {
+        c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none';
+      });
     }
-    function quickView(title, price, desc){
-      document.getElementById('m-tag').textContent = 'Tezkor ko\'rish';
+
+    function openQuickView(btn) {
+      const title = btn.dataset.name;
+      const price = Number(btn.dataset.price);
+      const desc = btn.dataset.desc;
+      const url = btn.dataset.url;
+      document.getElementById('m-tag').textContent = "Tezkor ko'rish";
       document.getElementById('m-title').textContent = title;
       document.getElementById('m-desc').textContent = desc;
-      document.getElementById('m-foot').innerHTML = `<b class="price-now">${fmt(price)}</b><div style="display:flex;gap:8px;"><a href="view.html" class="btn btn--ghost btn--sm">Batafsil</a><button class="btn btn--sm" onclick="addToCart('${title}',${price});document.getElementById('info-modal').classList.remove('open')">Savatga qo'shish</button></div>`;
+      document.getElementById('m-foot').innerHTML = '<b class="price-now">' + fmt(price) + '</b><div style="display:flex;gap:8px;"><a href="' + url + '" class="btn btn--ghost btn--sm">Batafsil</a><button type="button" class="btn btn--sm" id="modal-add-btn">Savatga qo\'shish</button></div>';
+      document.getElementById('modal-add-btn').onclick = function () {
+        addToCart(title, price);
+        document.getElementById('info-modal').classList.remove('open');
+      };
       document.getElementById('info-modal').classList.add('open');
     }
-    function openBlog(title, text){
+
+    function openBlogBtn(btn) {
       document.getElementById('m-tag').textContent = '1market Blog';
-      document.getElementById('m-title').textContent = title;
-      document.getElementById('m-desc').textContent = text;
-      document.getElementById('m-foot').innerHTML = `<span style="font-size:12px;color:var(--muted)">Manba: 1market.uz tahririyati</span><button class="btn btn--sm" onclick="document.getElementById('info-modal').classList.remove('open')">Yopish</button>`;
+      document.getElementById('m-title').textContent = btn.dataset.title;
+      document.getElementById('m-desc').textContent = btn.dataset.text;
+      document.getElementById('m-foot').innerHTML = '<span style="font-size:12px;color:var(--muted)">Manba: 1market.uz tahririyati</span><button type="button" class="btn btn--sm" onclick="document.getElementById(\'info-modal\').classList.remove(\'open\')">Yopish</button>';
       document.getElementById('info-modal').classList.add('open');
     }
-    function copyPromo(){ navigator.clipboard?.writeText('SALE10'); showToast('SALE10 promokodi nusxalandi!'); }
-    const openCart = ()=>{ document.getElementById('cart-bg').classList.add('open'); document.getElementById('cart-drawer').classList.add('open'); };
-    const closeCart = ()=>{ document.getElementById('cart-bg').classList.remove('open'); document.getElementById('cart-drawer').classList.remove('open'); };
+
+    function copyPromo() {
+      navigator.clipboard?.writeText('SALE10');
+      showToast('SALE10 promokodi nusxalandi!');
+    }
+
+    const openCart = () => {
+      document.getElementById('cart-bg').classList.add('open');
+      document.getElementById('cart-drawer').classList.add('open');
+    };
+    const closeCart = () => {
+      document.getElementById('cart-bg').classList.remove('open');
+      document.getElementById('cart-drawer').classList.remove('open');
+    };
     document.getElementById('open-cart').onclick = openCart;
     document.getElementById('close-cart').onclick = closeCart;
     document.getElementById('cart-bg').onclick = closeCart;
-    document.addEventListener('click', e => { if(!e.target.closest('.search-wrap')) document.getElementById('s-drop').classList.remove('open'); });
-    document.getElementById('theme-toggle').onclick = ()=>{ const d=document.documentElement, n=d.getAttribute('data-theme')==='dark'?'light':'dark'; d.setAttribute('data-theme',n); localStorage.setItem('theme',n); };
-    let sec = 6*3600 + 42*60 + 18;
-    setInterval(()=>{ if(sec>0)sec--; document.getElementById('cd-h').textContent=String(Math.floor(sec/3600)).padStart(2,'0'); document.getElementById('cd-m').textContent=String(Math.floor((sec%3600)/60)).padStart(2,'0'); document.getElementById('cd-s').textContent=String(sec%60).padStart(2,'0'); }, 1000);
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.search-wrap')) document.getElementById('s-drop').classList.remove('open');
+    });
+    document.getElementById('theme-toggle').onclick = () => {
+      const d = document.documentElement;
+      const n = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      d.setAttribute('data-theme', n);
+      localStorage.setItem('theme', n);
+    };
+    let sec = 6 * 3600 + 42 * 60 + 18;
+    setInterval(() => {
+      if (sec > 0) sec--;
+      document.getElementById('cd-h').textContent = String(Math.floor(sec / 3600)).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(sec % 60).padStart(2, '0');
+    }, 1000);
     renderCart();
   </script>
 </body>

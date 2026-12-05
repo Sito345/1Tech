@@ -1,20 +1,18 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aloqa — 1news.uz</title>
-  <meta name="description" content="1news.uz tahririyati bilan bog'lanish.">
+  <title>Buyurtma va Aloqa — 1market.uz</title>
+  <meta name="description" content="1market.uz — buyurtmani rasmiylashtirish va mijozlar bilan aloqa.">
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
 
-  <!-- Shriftlar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Unbounded:wght@500;600;700&display=swap">
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
-  <!-- Tanlangan mavzuni (tungi/kunduzgi) sahifa chizilishidan oldin qo'llash -->
   <script>
     try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.setAttribute('data-theme','dark');}catch(e){}
   </script>
@@ -27,6 +25,7 @@
     a{color:inherit;text-decoration:none}
     .icon{width:19px;height:19px;display:block}
     .container{width:min(1300px,100% - 32px);margin-inline:auto}
+    .is-hidden{display:none}
 
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;transition:.2s;box-shadow:0 8px 20px -6px rgba(79,70,229,.45)}
     .btn--sm{padding:8px 14px;font-size:12.5px;border-radius:10px}
@@ -46,6 +45,7 @@
     .tab-btn{flex:1;padding:10px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
     .tab-btn.is-active{background:var(--surface);color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,.06)}
 
+    .alert-ok{background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);color:var(--success);padding:12px 16px;border-radius:12px;font-size:13.5px;font-weight:600;margin-bottom:18px}
     .field{margin-bottom:16px}
     .field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
     .input{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;outline:none}
@@ -75,11 +75,13 @@
 
   <header class="header">
     <div class="container header__in">
-      <a href="index.html" class="logo"><span class="logo__mark">1</span><span>market<small>.uz</small></span></a>
+      <a href="{% url 'index' %}" class="logo"><span class="logo__mark">1</span><span>market<small>.uz</small></span></a>
       <div style="display:flex;gap:10px;">
-        <a href="index.html" class="icon-btn">← Bosh sahifa</a>
-        <a href="category.html" class="icon-btn">Katalog</a>
-        <button type="button" class="icon-btn" id="theme-toggle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <a href="{% url 'index' %}" class="icon-btn">← Bosh sahifa</a>
+        <a href="{% url 'category_all' %}" class="icon-btn">Katalog</a>
+        <button type="button" class="icon-btn" id="theme-toggle">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -87,80 +89,98 @@
   <main class="main">
     <div class="container">
       <div class="grid">
-        <!-- FORM SECTION -->
         <section class="box">
           <div class="tabs">
-            <button type="button" class="tab-btn is-active" onclick="switchMode('order',this)">🛒 Buyurtma berish</button>
-            <button type="button" class="tab-btn" onclick="switchMode('msg',this)">✉️ Savol va Aloqa</button>
+            <button type="button" class="tab-btn {% if not success %}is-active{% endif %}" onclick="switchMode('order',this)">🛒 Buyurtma berish</button>
+            <button type="button" class="tab-btn {% if success %}is-active{% endif %}" onclick="switchMode('msg',this)">✉️ Savol va Aloqa</button>
           </div>
 
-          <div class="map">
-            <img src="{% static 'img/map.svg' %}" alt="Tahririyat joylashuvi xaritada">
-            <div class="map__pin"><b>1news.uz tahririyati</b>Erkinlik ko'chasi, 108</div>
-          </div>
-          <figure class="office">
-            <img src="{% static 'img/office.svg' %}" alt="Tahririyat ofisi" loading="lazy">
-          </figure>
-        </div>
+          {% if success %}
+            <div class="alert-ok">✓ {{ success }}! Tez orada operatorimiz bog'lanadi.</div>
+          {% endif %}
 
-        <section class="form-card">
-          <h2>Fikr-mulohaza</h2>
-          <p>Yangilik, taklif yoki shikoyatingiz bormi? Yozing — 24 soat ichida javob beramiz.</p>
-          <form action="#" method="post" class="form">
-            <div class="form__row">
-              <label>Ismingiz
-                <input type="text" name="name" class="input" placeholder="Ism Familiya" required>
-              </label>
-              <label>Email
-                <input type="email" name="email" class="input" placeholder="siz@example.com" required>
-              </label>
+          <form id="form-order" action="{% url 'contact' %}" method="post" class="{% if success %}is-hidden{% endif %}">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="order">
+            <input type="hidden" name="cart_json" id="cart-json-input" value="[]">
+
+            <h2 style="font-size:21px;margin-bottom:18px;">Buyurtma ma'lumotlari</h2>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div class="field">
+                <label>Ism familiya</label>
+                <input type="text" name="full_name" class="input" placeholder="Alisher Karimov" required>
+              </div>
+              <div class="field">
+                <label>Telefon raqami</label>
+                <input type="tel" name="phone" class="input" placeholder="+998 90 123 45 67" required>
+              </div>
             </div>
 
             <div class="field">
               <label>Yetkazib berish usuli</label>
               <div class="opt-grid">
-                <label class="opt-card"><input type="radio" name="del" value="0" checked onchange="renderOrder()">🚀 Kuryer (2 soatda)</label>
-                <label class="opt-card"><input type="radio" name="del" value="25000" onchange="renderOrder()">📦 Viloyatga (1–2 kun)</label>
-                <label class="opt-card"><input type="radio" name="del" value="0" onchange="renderOrder()">🏪 Do'kondan olish</label>
+                <label class="opt-card"><input type="radio" name="delivery" value="Kuryer (2 soatda)" data-fee="0" checked onchange="renderOrder()">🚀 Kuryer (2 soatda)</label>
+                <label class="opt-card"><input type="radio" name="delivery" value="Viloyatga (1-2 kun)" data-fee="25000" onchange="renderOrder()">📦 Viloyatga (1–2 kun)</label>
+                <label class="opt-card"><input type="radio" name="delivery" value="Do'kondan olish" data-fee="0" onchange="renderOrder()">🏪 Do'kondan olish</label>
               </div>
             </div>
 
-            <div class="field"><label>Manzil yoki filial</label><input type="text" class="input" placeholder="Toshkent sh., Chilonzor tumani, 12-uy..." required></div>
+            <div class="field">
+              <label>Manzil yoki filial</label>
+              <input type="text" name="address" class="input" placeholder="Toshkent sh., Chilonzor tumani, 12-uy..." required>
+            </div>
 
             <div class="field">
               <label>To'lov turi</label>
               <div class="opt-grid">
-                <label class="opt-card"><input type="radio" name="pay" checked>💳 Click / Payme</label>
-                <label class="opt-card"><input type="radio" name="pay">💵 Naqd / Terminal</label>
-                <label class="opt-card"><input type="radio" name="pay">📅 0% Muddatli</label>
+                <label class="opt-card"><input type="radio" name="payment" value="Click / Payme" checked>💳 Click / Payme</label>
+                <label class="opt-card"><input type="radio" name="payment" value="Naqd / Terminal">💵 Naqd / Terminal</label>
+                <label class="opt-card"><input type="radio" name="payment" value="0% Muddatli">📅 0% Muddatli</label>
               </div>
             </div>
 
-            <div class="field"><label>Kuryer uchun izoh</label><textarea class="input" rows="2" placeholder="Qo'ng'iroq qilishdan oldin xabar bering..."></textarea></div>
+            <div class="field">
+              <label>Kuryer uchun izoh</label>
+              <textarea name="comment" class="input" rows="2" placeholder="Qo'ng'iroq qilishdan oldin xabar bering..."></textarea>
+            </div>
+
             <button type="submit" class="btn" style="width:100%;">Buyurtmani tasdiqlash →</button>
           </form>
 
-          <form id="form-msg" style="display:none;" onsubmit="event.preventDefault();showToast('Xabaringiz yuborildi! Tez orada javob beramiz.');this.reset();">
+          <form id="form-msg" action="{% url 'contact' %}" method="post" class="{% if not success %}is-hidden{% endif %}">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="contact">
+
             <h2 style="font-size:21px;margin-bottom:18px;">Bizga xabar yozing</h2>
-            <div class="field"><label>Ismingiz</label><input type="text" class="input" placeholder="Ismingiz" required></div>
-            <div class="field"><label>Telefon yoki Email</label><input type="text" class="input" placeholder="+998 90 ... yoki email" required></div>
-            <div class="field"><label>Murojaat mavzusi</label><select class="input"><option>Buyurtma holati</option><option>Trade-In baholash</option><option>Kafolat va servis</option><option>Hamkorlik</option></select></div>
-            <div class="field"><label>Xabar matni</label><textarea class="input" rows="4" placeholder="Savolingizni batafsil yozing..." required></textarea></div>
+            <div class="field">
+              <label>Telefon raqamingiz</label>
+              <input type="tel" name="phone" class="input" maxlength="15" placeholder="+998 90 123 45 67" required>
+            </div>
+            <div class="field">
+              <label>Xabar matni</label>
+              <textarea name="message" class="input" rows="4" placeholder="Savolingizni batafsil yozing..." required></textarea>
+            </div>
             <button type="submit" class="btn" style="width:100%;">Xabarni yuborish</button>
           </form>
         </section>
 
-        <!-- SUMMARY & BRANCHES -->
         <div style="display:grid;gap:22px;">
           <aside class="box">
             <h2 style="font-size:18px;margin-bottom:14px;">Sizning savatchangiz</h2>
-            <div id="order-items"></div>
+            <div id="order-items" data-cat-url="{% url 'category_all' %}"></div>
             <div class="promo-row">
               <input type="text" id="promo-in" class="input" placeholder="Promokod (SALE10)">
               <button type="button" class="btn btn--sm btn--ghost" onclick="applyPromo()">Qo'llash</button>
             </div>
-            <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13.5px;color:var(--muted);"><span>Yetkazib berish</span><b style="color:var(--success);" id="del-fee">Bepul</b></div>
-            <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);font-size:18px;font-weight:800;"><span>Jami to'lov:</span><span id="order-tot">0 so'm</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13.5px;color:var(--muted);">
+              <span>Yetkazib berish</span>
+              <b style="color:var(--success);" id="del-fee">Bepul</b>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);font-size:18px;font-weight:800;">
+              <span>Jami to'lov:</span>
+              <span id="order-tot">0 so'm</span>
+            </div>
           </aside>
 
           <aside class="box">
@@ -174,18 +194,100 @@
     </div>
   </main>
 
-  <div class="modal-bg" id="ok-modal">
+  <div class="modal-bg {% if order_success %}open{% endif %}" id="ok-modal" data-order-ok="{% if order_success %}1{% endif %}">
     <div class="modal">
       <div style="width:64px;height:64px;border-radius:50%;background:rgba(16,185,129,.15);color:var(--success);display:grid;place-items:center;font-size:30px;margin:0 auto 14px;">✓</div>
       <h2 style="font-size:21px;margin-bottom:8px;">Buyurtma qabul qilindi!</h2>
-      <p style="font-size:14px;color:var(--muted);margin-bottom:22px;">Buyurtma raqami: <b style="color:var(--text);" id="ord-id">#1M-7492</b>. Operatorimiz 10 daqiqa ichida siz bilan bog'lanadi.</p>
-      <a href="index.html" class="btn" style="width:100%;">Bosh sahifaga qaytish</a>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:22px;">
+        {% if order_success %}{{ order_success }}{% else %}Buyurtmangiz muvaffaqiyatli qabul qilindi.{% endif %} Operatorimiz 10 daqiqa ichida siz bilan bog'lanadi.
+      </p>
+      <a href="{% url 'index' %}" class="btn" style="width:100%;">Bosh sahifaga qaytish</a>
     </div>
   </div>
 
-  <footer class="footer"><div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;"><span>© 2026 1market.uz. Barcha huquqlar himoyalangan.</span><span>+998 71 200-00-00</span></div></footer>
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>© 2026 1market.uz. Barcha huquqlar himoyalangan.</span>
+      <span>+998 71 200-00-00</span>
+    </div>
+  </footer>
   <div class="toast" id="toast"></div>
 
   <script src="{% static 'js/main.js' %}"></script>
+  <script>
+    const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+    let cart = JSON.parse(localStorage.getItem('cart_1m') || '[]');
+    let promoRate = Number(localStorage.getItem('promo_1m') || 0);
+
+    if (document.getElementById('ok-modal').dataset.orderOk === '1') {
+      localStorage.removeItem('cart_1m');
+      localStorage.removeItem('promo_1m');
+      cart = [];
+      promoRate = 0;
+    }
+
+    function showToast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m;
+      t.classList.add('show');
+      clearTimeout(t._id);
+      t._id = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function switchMode(m, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('form-order').classList.toggle('is-hidden', m !== 'order');
+      document.getElementById('form-msg').classList.toggle('is-hidden', m !== 'msg');
+    }
+
+    function chQty(idx, d) {
+      cart[idx].qty += d;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      localStorage.setItem('cart_1m', JSON.stringify(cart));
+      renderOrder();
+    }
+
+    function applyPromo() {
+      const v = document.getElementById('promo-in').value.trim().toUpperCase();
+      if (v === 'SALE10') {
+        promoRate = 0.1;
+        localStorage.setItem('promo_1m', '0.1');
+        showToast("10% chegirma qo'llandi!");
+      } else {
+        promoRate = 0;
+        localStorage.setItem('promo_1m', '0');
+        showToast('Promokod topilmadi');
+      }
+      renderOrder();
+    }
+
+    function renderOrder() {
+      const el = document.getElementById('order-items');
+      const catUrl = el.dataset.catUrl;
+      const checkedDel = document.querySelector('input[name="delivery"]:checked');
+      const del = checkedDel ? Number(checkedDel.dataset.fee || 0) : 0;
+      const raw = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const tot = raw * (1 - promoRate) + (cart.length ? del : 0);
+      el.innerHTML = cart.length
+        ? cart.map((i, idx) => '<div class="sum-item"><div><b>' + i.name + '</b><br><span style="color:var(--muted)">' + fmt(i.price) + '</span></div><div class="qty-ctrl"><button type="button" onclick="chQty(' + idx + ',-1)">−</button><b>' + i.qty + '</b><button type="button" onclick="chQty(' + idx + ',1)">+</button></div></div>').join('')
+        : '<p style="color:var(--muted);padding:12px 0;">Savatchangiz bo\'sh. <a href="' + catUrl + '" style="color:var(--primary);font-weight:700;">Katalogga o\'tish →</a></p>';
+      document.getElementById('del-fee').textContent = (del && cart.length) ? fmt(del) : 'Bepul';
+      document.getElementById('order-tot').textContent = fmt(tot);
+      document.getElementById('cart-json-input').value = JSON.stringify(cart);
+    }
+
+    document.getElementById('form-order').addEventListener('submit', function () {
+      document.getElementById('cart-json-input').value = JSON.stringify(cart);
+    });
+
+    document.getElementById('theme-toggle').onclick = () => {
+      const d = document.documentElement;
+      const n = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      d.setAttribute('data-theme', n);
+      localStorage.setItem('theme', n);
+    };
+    renderOrder();
+  </script>
 </body>
 </html>
