@@ -130,6 +130,7 @@ def search(request):
 
 def contact(request):
     categories = Category.objects.filter(is_menu=True)
+    
     ctx = {
         'categories': categories,
     }
