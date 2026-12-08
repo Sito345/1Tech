@@ -129,3 +129,11 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+
+
+
+TELEGRAM_BOT_TOKEN = "8893178894:AAEQXIJOL_J4Xp8C2GK3opDmYEYiFRCWKwM"
+TELEGRAM_CHAT_ID = "6424682345"
+

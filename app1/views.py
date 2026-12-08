@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.db.models import Q
 from app1.models import Category, Brand, Product, Post, Comment, Order, OrderItem, Contact, Subscribe
 import json
+from .telegram import send_order_notification, send_contact_notification
 
 
 def index(request):
@@ -127,10 +128,9 @@ def search(request):
     }
     return render(request, 'search.html', ctx)
 
-
 def contact(request):
     categories = Category.objects.filter(is_menu=True)
-    
+
     ctx = {
         'categories': categories,
     }
@@ -175,17 +175,19 @@ def contact(request):
                     qty=int(i.get('qty', 1))
                 )
 
+            send_order_notification(order, items)
             ctx['order_success'] = f"Buyurtmangiz qabul qilindi! Raqami: #{order.id}"
 
         else:
             phone = request.POST.get('phone')
             message = request.POST.get('message')
             if phone and message:
-                Contact.objects.create(
+                contact_obj = Contact.objects.create(
                     user=request.user if request.user.is_authenticated else None,
                     phone=phone,
                     message=message
                 )
+                send_contact_notification(contact_obj)
                 ctx['success'] = 'Murojaat yuborildi'
 
     return render(request, 'contact.html', ctx)
