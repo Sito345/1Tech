@@ -1,0 +1,508 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap">
+<style>
+  :root {
+    --adm-bg: #f3f5fa;
+    --adm-card: #ffffff;
+    --adm-card-2: #edf1f8;
+    --adm-text: #0f172a;
+    --adm-muted: #64748b;
+    --adm-border: rgba(15, 23, 42, .08);
+    --adm-primary: #4f46e5;
+    --adm-primary-2: #2563eb;
+    --adm-ok: #10b981;
+    --adm-warn: #f59e0b;
+    --adm-bad: #f43f5e;
+    --adm-radius: 18px;
+    --adm-shadow: 0 10px 28px -12px rgba(15, 23, 42, .1);
+  }
+  [data-theme="dark"], body.dark-mode {
+    --adm-bg: #080c14;
+    --adm-card: #111827;
+    --adm-card-2: #1c2536;
+    --adm-text: #f8fafc;
+    --adm-muted: #94a3b8;
+    --adm-border: rgba(255, 255, 255, .09);
+  }
+  #content {
+    background: var(--adm-bg) !important;
+    color: var(--adm-text);
+    font-family: 'Inter', system-ui, sans-serif;
+    padding: 24px !important;
+  }
+  #content h1 {
+    font-family: 'Unbounded', 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: var(--adm-text);
+  }
+  .shop-adm-top {
+    background: linear-gradient(125deg, #1e1b4b, #312e81 55%, #1d4ed8);
+    color: #fff;
+    border-radius: 22px;
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    box-shadow: var(--adm-shadow);
+    margin-bottom: 22px;
+  }
+  .shop-adm-top h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    margin: 6px 0;
+    color: #fff;
+  }
+  .shop-adm-top p { color: #c7d2fe; font-size: 13.5px; margin: 0; }
+  .shop-adm-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .adm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    border: 0;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .adm-btn--light { background: #fff; color: #1e1b4b; }
+  .adm-btn--glass { background: rgba(255, 255, 255, .15); color: #fff; border: 1px solid rgba(255, 255, 255, .25); }
+  .adm-btn--primary { background: linear-gradient(135deg, var(--adm-primary), var(--adm-primary-2)); color: #fff; }
+  .adm-btn--ghost { background: var(--adm-card-2); color: var(--adm-text); border: 1px solid var(--adm-border); }
+  .adm-btn--sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--adm-card);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius);
+    padding: 18px 20px;
+    box-shadow: var(--adm-shadow);
+  }
+  .kpi-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--adm-muted);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .kpi-card__val {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 10px 0 6px;
+    color: var(--adm-text);
+  }
+  .kpi-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .kpi-pill--ok { background: rgba(16, 185, 129, .14); color: var(--adm-ok); }
+  .kpi-pill--bad { background: rgba(244, 63, 94, .14); color: var(--adm-bad); }
+  .kpi-pill--warn { background: rgba(245, 158, 11, .16); color: #d97706; }
+
+  .quick-models {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .q-card {
+    background: var(--adm-card);
+    border: 1px solid var(--adm-border);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--adm-shadow);
+  }
+  .q-card b { display: block; font-size: 13.5px; }
+  .q-card span { font-size: 12px; color: var(--adm-muted); }
+
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .panel-box {
+    background: var(--adm-card);
+    border: 1px solid var(--adm-border);
+    border-radius: var(--adm-radius);
+    padding: 20px;
+    box-shadow: var(--adm-shadow);
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .panel-head h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14.5px;
+    margin: 0;
+    color: var(--adm-text);
+  }
+
+  .bars-wrap {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    align-items: end;
+    height: 175px;
+    padding-top: 14px;
+    border-bottom: 1px solid var(--adm-border);
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .bar-fill {
+    width: 100%;
+    max-width: 34px;
+    height: 8%;
+    border-radius: 9px 9px 4px 4px;
+    background: linear-gradient(180deg, var(--adm-primary), var(--adm-primary-2));
+    transition: .3s;
+  }
+  .bar-lbl { font-size: 11px; font-weight: 700; color: var(--adm-muted); }
+
+  .cf-form {
+    display: grid;
+    grid-template-columns: 110px 1fr 130px auto;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .adm-inp {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--adm-border);
+    background: var(--adm-card-2);
+    color: var(--adm-text);
+    font: inherit;
+    font-size: 12.5px;
+    outline: none;
+  }
+  .flow-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--adm-border);
+    font-size: 13px;
+  }
+  .flow-row:last-child { border-bottom: 0; }
+  .flow-amt--in { color: var(--adm-ok); font-weight: 800; }
+  .flow-amt--out { color: var(--adm-bad); font-weight: 800; }
+
+  .adm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .adm-table th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    color: var(--adm-muted);
+    border-bottom: 1px solid var(--adm-border);
+  }
+  .adm-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--adm-border);
+    color: var(--adm-text);
+  }
+  .st-badge { padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; display: inline-block; }
+  .st-done { background: rgba(16, 185, 129, .14); color: var(--adm-ok); }
+  .st-wait { background: rgba(245, 158, 11, .16); color: #d97706; }
+
+  #content-main { display: flex; flex-direction: column; gap: 18px; }
+  .module {
+    background: var(--adm-card) !important;
+    border: 1px solid var(--adm-border) !important;
+    border-radius: var(--adm-radius) !important;
+    overflow: hidden;
+    box-shadow: var(--adm-shadow);
+  }
+  .module caption, .module h2 {
+    background: var(--adm-card-2) !important;
+    color: var(--adm-text) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+  }
+
+  @media (max-width: 1150px) {
+    .kpi-grid, .quick-models { grid-template-columns: repeat(2, 1fr); }
+    .analytics-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .kpi-grid, .quick-models, .cf-form { grid-template-columns: 1fr; }
+    .shop-adm-top { padding: 18px; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="shop-adm-top">
+  <div>
+    <span style="display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;">1MARKET.UZ · DO'KON BOSHQARUVI</span>
+    <h2>Savdo, ombor va kirim-chiqim markazi</h2>
+    <p>Mahsulot qo'shish, buyurtmalarni boshqarish, haftalik savdo tahlili hamda kirim-chiqim hisoboti.</p>
+  </div>
+  <div class="shop-adm-actions">
+    <a href="{% url 'admin:app1_product_add' %}" class="adm-btn adm-btn--light">+ Mahsulot qo'shish</a>
+    <a href="{% url 'admin:app1_category_add' %}" class="adm-btn adm-btn--glass">+ Kategoriya</a>
+    <a href="{% url 'admin:app1_brand_add' %}" class="adm-btn adm-btn--glass">+ Brend</a>
+    <a href="{% url 'admin:app1_post_add' %}" class="adm-btn adm-btn--glass">+ Yangilik</a>
+    <a href="{% url 'index' %}" target="_blank" class="adm-btn adm-btn--glass">Saytga o'tish ↗</a>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-card__top"><span>Tasdiqlangan savdo (kirim)</span><span>💰</span></div>
+    <div class="kpi-card__val">{{ stats.done_income }}</div>
+    <span class="kpi-pill kpi-pill--ok">{{ stats.done_orders }} ta bajarilgan buyurtma</span>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-card__top"><span>Kutilayotgan tushum</span><span>⏳</span></div>
+    <div class="kpi-card__val">{{ stats.pending_income }}</div>
+    <span class="kpi-pill kpi-pill--warn">{{ stats.pending_orders }} ta yangi buyurtma</span>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-card__top"><span>Ombor va sotilgan</span><span>📦</span></div>
+    <div class="kpi-card__val">{{ stats.products_count }} ta / {{ stats.sold_qty }} dona</div>
+    <span class="kpi-pill kpi-pill--ok">{{ stats.categories_count }} bo'lim · {{ stats.flash_count }} kun taklifi</span>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-card__top"><span>Murojaat va obuna</span><span>📩</span></div>
+    <div class="kpi-card__val">{{ stats.unread_contacts }} / {{ stats.subscribers_count }}</div>
+    <span class="kpi-pill kpi-pill--bad">Javobsiz xatlar / faol obunachi</span>
+  </div>
+</div>
+
+<div class="quick-models">
+  <div class="q-card">
+    <div><b>Mahsulotlar</b><span>{{ stats.products_count }} ta tovar</span></div>
+    <a href="{% url 'admin:app1_product_changelist' %}" class="adm-btn adm-btn--primary adm-btn--sm">Ochish</a>
+  </div>
+  <div class="q-card">
+    <div><b>Buyurtmalar</b><span>Jami {{ stats.orders_count }} ta</span></div>
+    <a href="{% url 'admin:app1_order_changelist' %}" class="adm-btn adm-btn--primary adm-btn--sm">Ochish</a>
+  </div>
+  <div class="q-card">
+    <div><b>Mijoz xatlari</b><span>{{ stats.unread_contacts }} ta yangi</span></div>
+    <a href="{% url 'admin:app1_contact_changelist' %}" class="adm-btn adm-btn--primary adm-btn--sm">Ochish</a>
+  </div>
+  <div class="q-card">
+    <div><b>Sharh va blog</b><span>{{ stats.comments_count }} sharh · {{ stats.posts_count }} post</span></div>
+    <a href="{% url 'admin:app1_post_changelist' %}" class="adm-btn adm-btn--primary adm-btn--sm">Ochish</a>
+  </div>
+</div>
+
+<div class="analytics-grid">
+  <div class="panel-box">
+    <div class="panel-head">
+      <h3>Oxirgi 7 kunlik savdo dinamikasi</h3>
+      <span style="font-size:12px;color:var(--adm-muted);">Jami: {{ stats.total_income }}</span>
+    </div>
+    <div class="bars-wrap" id="sales-bars">
+      {% for d in weekly_sales %}
+        <div class="bar-col" title="{{ d.label }}: {{ d.amount_fmt }}">
+          <div class="bar-fill" data-h="{{ d.pct }}"></div>
+          <span class="bar-lbl">{{ d.label }}</span>
+        </div>
+      {% endfor %}
+    </div>
+    <div style="margin-top:16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--adm-muted);text-transform:uppercase;margin-bottom:8px;">Eng ko'p sotilgan mahsulotlar</div>
+      {% for item in top_sold %}
+        <div class="flow-row">
+          <span>{{ item.title }} ({{ item.qty }} dona)</span>
+          <b>{{ item.sum_fmt }}</b>
+        </div>
+      {% empty %}
+        <p style="font-size:13px;color:var(--adm-muted);margin:0;">Hali sotilgan mahsulotlar qayd etilmagan.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="panel-box" id="cf-box" data-done-income="{{ stats.done_income_raw }}">
+    <div class="panel-head">
+      <h3>Kirim-chiqim hisoboti</h3>
+      <span style="font-size:12px;color:var(--adm-muted);">Sof qoldiq: <b id="cf-net">0 so'm</b></span>
+    </div>
+
+    <form class="cf-form" id="cf-form">
+      <select id="cf-type" class="adm-inp">
+        <option value="out">Chiqim (-)</option>
+        <option value="in">Kirim (+)</option>
+      </select>
+      <input type="text" id="cf-title" class="adm-inp" placeholder="Sababi (masalan: Tovar xaridi, kuryer)" required>
+      <input type="number" id="cf-amt" class="adm-inp" placeholder="Summa" min="1" required>
+      <button type="submit" class="adm-btn adm-btn--primary adm-btn--sm">Qo'shish</button>
+    </form>
+
+    <div class="flow-row">
+      <span>Tasdiqlangan buyurtmalar kirimi (baza)</span>
+      <span class="flow-amt--in">+{{ stats.done_income }}</span>
+    </div>
+    <div class="flow-row">
+      <span>Kutilayotgan buyurtmalar</span>
+      <span style="font-weight:700;color:var(--adm-warn);">{{ stats.pending_income }}</span>
+    </div>
+    <div id="cf-list"></div>
+  </div>
+</div>
+
+<div class="analytics-grid">
+  <div class="panel-box">
+    <div class="panel-head">
+      <h3>So'nggi buyurtmalar</h3>
+      <a href="{% url 'admin:app1_order_changelist' %}" class="adm-btn adm-btn--primary adm-btn--sm">Barchasi →</a>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="adm-table">
+        <thead>
+          <tr>
+            <th>#ID</th>
+            <th>Xaridor</th>
+            <th>Telefon</th>
+            <th>Summa</th>
+            <th>Holat</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in recent_orders %}
+            <tr>
+              <td><a href="{% url 'admin:app1_order_change' o.id %}"><b>#{{ o.id }}</b></a></td>
+              <td>{{ o.full_name }}</td>
+              <td>{{ o.phone }}</td>
+              <td><b>{{ o.total_price }} so'm</b></td>
+              <td>
+                {% if o.is_done %}
+                  <span class="st-badge st-done">Bajarildi</span>
+                {% else %}
+                  <span class="st-badge st-wait">Kutilmoqda</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" style="color:var(--adm-muted);">Buyurtmalar hali yo'q.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel-box">
+    <div class="panel-head">
+      <h3>Top ko'rilgan mahsulotlar va xatlar</h3>
+      <a href="{% url 'admin:app1_contact_changelist' %}" class="adm-btn adm-btn--ghost adm-btn--sm">Murojaatlar</a>
+    </div>
+    {% for p in top_viewed %}
+      <div class="flow-row">
+        <a href="{% url 'admin:app1_product_change' p.id %}">{{ p.title }}</a>
+        <span style="color:var(--adm-muted);">👁 {{ p.view_count }} · <b>{{ p.price }} so'm</b></span>
+      </div>
+    {% empty %}
+      <p style="font-size:13px;color:var(--adm-muted);">Mahsulotlar hali qo'shilmagan.</p>
+    {% endfor %}
+
+    <div style="font-size:12px;font-weight:700;color:var(--adm-muted);text-transform:uppercase;margin:16px 0 6px;">So'nggi murojaatlar</div>
+    {% for c in recent_contacts %}
+      <div class="flow-row">
+        <span><b>{{ c.phone }}</b> — {{ c.message|truncatechars:35 }}</span>
+        <span class="st-badge {% if c.is_contacted %}st-done{% else %}st-wait{% endif %}">
+          {% if c.is_contacted %}Javob berildi{% else %}Yangi{% endif %}
+        </span>
+      </div>
+    {% empty %}
+      <p style="font-size:13px;color:var(--adm-muted);margin:0;">Yangi murojaatlar yo'q.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div id="content-main">
+  {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+
+<script>
+  document.querySelectorAll('.bar-fill[data-h]').forEach(function (el) {
+    el.style.height = el.dataset.h + '%';
+  });
+
+  (function () {
+    const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+    const box = document.getElementById('cf-box');
+    const baseIn = Number(box.dataset.doneIncome || 0);
+    let entries = JSON.parse(localStorage.getItem('adm_cf_1m') || '[]');
+
+    function renderCF() {
+      let extraIn = 0, outSum = 0;
+      const list = document.getElementById('cf-list');
+      list.innerHTML = entries.map(function (item, idx) {
+        if (item.type === 'in') extraIn += item.amount;
+        else outSum += item.amount;
+        const cls = item.type === 'in' ? 'flow-amt--in' : 'flow-amt--out';
+        const sign = item.type === 'in' ? '+' : '-';
+        return '<div class="flow-row"><span>' + item.title + '</span><span style="display:flex;align-items:center;gap:8px;"><b class="' + cls + '">' + sign + fmt(item.amount) + '</b><button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" onclick="delCF(' + idx + ')">✕</button></span></div>';
+      }).join('');
+      document.getElementById('cf-net').textContent = fmt(baseIn + extraIn - outSum);
+    }
+
+    window.delCF = function (idx) {
+      entries.splice(idx, 1);
+      localStorage.setItem('adm_cf_1m', JSON.stringify(entries));
+      renderCF();
+    };
+
+    document.getElementById('cf-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const type = document.getElementById('cf-type').value;
+      const title = document.getElementById('cf-title').value.trim();
+      const amount = Number(document.getElementById('cf-amt').value || 0);
+      if (!title || amount <= 0) return;
+      entries.unshift({ type: type, title: title, amount: amount });
+      localStorage.setItem('adm_cf_1m', JSON.stringify(entries));
+      this.reset();
+      renderCF();
+    });
+
+    renderCF();
+  })();
+</script>
+{% endblock %}

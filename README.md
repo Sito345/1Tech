@@ -1,8 +1,8 @@
-# Breaking News
+# 1Tech
 
-> **Real-Time News Aggregation & RESTful Backend Service** — A high-performance media platform and API engine built with **Django 6.1**, **Django REST Framework**, and **Methodism**.
+> **Modern Full-Stack Electronics E-Commerce Platform** — A high-performance online tech store and analytics-driven admin system built with **Django 5.2**, **SQLite**, and **Vanilla JavaScript**.
 
-**Breaking News** is a scalable backend-driven news portal designed to publish, categorize, and serve real-time news articles and media content. Combining a customized **Django Jazzmin** administrative dashboard with a structured REST API layer, the system enables seamless content management and multi-client data delivery.
+**1Tech** is a conversion-focused e-commerce platform designed for selling smartphones, laptops, and smart gadgets. Combining a responsive dark/light storefront with a custom Django Admin analytics dashboard, the system delivers fast product discovery, flexible installment calculations, and centralized order & inventory management.
 
 ---
 
@@ -12,15 +12,16 @@
 - [Core Capabilities](#core-capabilities)
 - [Technology Stack](#technology-stack)
 - [System Architecture](#system-architecture)
+- [URL Routing](#url-routing)
 - [Local Setup & Installation](#local-setup--installation)
-- [API & Admin Access](#api--admin-access)
-- [Contributing](#contributing)
+- [Admin & Store Access](#admin--store-access)
+- [Roadmap](#roadmap)
 
 ---
 
 ## Overview
 
-Modern digital news platforms demand fast content delivery, structured categorization, and clean API endpoints for web and mobile clients. **Breaking News** addresses these requirements by decoupling content administration from data delivery—offering editors a modern **Jazzmin** interface while exposing reliable JSON endpoints via **Django REST Framework** and **Methodism**.
+Modern e-commerce stores require fast filtering, seamless cart persistence, and real-time operational visibility without unnecessary frontend bloat. **1Tech** solves this by pairing clean, modular **Django Templates** and lightweight **Vanilla JS** on the client side with a structured relational backend and a customized **Django Admin** dashboard for tracking revenue, order fulfillment, and cashflow.
 
 ---
 
@@ -28,123 +29,50 @@ Modern digital news platforms demand fast content delivery, structured categoriz
 
 | Component | Technical & Functional Description |
 | :--- | :--- |
-| **RESTful & RPC API Layer** | Structured API architecture built with **Django REST Framework (DRF)** and **Methodism** for fast, predictable JSON responses. |
-| **Editorial Admin Suite** | Enhanced administrative experience powered by **Django Jazzmin**, enabling editors to draft, categorize, and publish articles effortlessly. |
-| **Media & Asset Pipeline** | Automated image validation, processing, and storage handling via **Pillow** for article thumbnails and editorial media. |
-| **Categorized News Engine** | Relational data modeling supporting multi-category filtering, breaking news flags, timestamps, and chronological sorting. |
-| **Modular Project Design** | Clean separation of concerns across views, serializers, models, and routing for straightforward horizontal scaling. |
+| **Storefront & Catalog** | Dynamic category and brand filtering, price range queries (`min_price`, `max_price`), and sorting by price or popularity (`view_count`). |
+| **Multi-Angle Product View** | Interactive product gallery (`Old tomon`, `Kamera bloki`, `Yon qirra`, `To'plam`) backed by `ProductImage` relations, live 0% installment calculator (3/6/12/24 months), and customer reviews (`Comment`). |
+| **Full-Text Search** | Multi-field search engine using Django `Q` lookups across product titles, descriptions, tags, and brands. |
+| **Persistent Cart & Checkout** | Client-side `localStorage` cart drawer synchronized with server-side checkout (`POST`) to generate itemized `Order` and `OrderItem` records. |
+| **Analytics Admin Dashboard** | Custom `AdminSite` index template (`templates/admin/index.html`) displaying confirmed vs. pending revenue, 7-day sales bar charts, top-selling/viewed items, and an interactive cashflow ledger. |
+| **Content & Lead Management** | Built-in news/blog module (`Post`), customer support inbox (`Contact`), newsletter subscriptions (`Subscribe`), and inline admin media previews. |
 
 ---
 
 ## Technology Stack
 
-| Layer | Technology | Version |
-| :--- | :--- | :--- |
-| **Core Framework** | Python / Django | `3.12+` / `6.1.2` |
-| **API Framework** | Django REST Framework | `3.18.3` |
-| **API Architecture** | Methodism | `0.4.0` |
-| **Admin Interface** | Django Jazzmin | `3.0.5` |
-| **Image Processing** | Pillow | `12.3.0` |
-| **HTTP Client** | Requests | `2.34.2` |
-| **Database** | SQLite3 (Development) | — |
+- **Backend:** Python 3.11, Django 5.2
+- **Database:** SQLite (`db.sqlite3`)
+- **Frontend:** HTML5, CSS3 (Custom Properties, Grid/Flexbox, Dark/Light Theme), Vanilla JavaScript
+- **Media & Assets:** Pillow (`ImageField` handling for products, multi-angle galleries, brands, and blog posts)
+- **Typography:** Google Fonts (`Inter`, `Unbounded`)
 
 ---
 
 ## System Architecture
 
 ```text
-Breaking-News/
-├── app/                    # Core news domain application
-│   ├── migrations/         # Database schema version history
-│   ├── admin.py            # Jazzmin-customized admin registrations
-│   ├── models.py           # Relational schemas (Articles, Categories, Media)
-│   ├── serializers.py      # DRF data serialization & validation
-│   ├── urls.py             # App-level REST & method routing
-│   └── views.py            # API endpoints & request controllers
-├── config/                 # Project-level settings & ASGI/WSGI entrypoints
-│   ├── asgi.py             # ASGI server interface
-│   ├── settings.py         # Global configuration, DRF & Jazzmin settings
-│   ├── urls.py             # Root URL dispatcher
-│   └── wsgi.py             # WSGI server interface
-├── media/                  # Uploaded article images and editorial assets
-├── static/                 # Static CSS, JS, and admin assets
-├── templates/              # Server-rendered HTML templates
-├── .gitignore              # Version control exclusion rules
-├── manage.py               # Django CLI management utility
-└── requirements.txt        # Pinned production/development dependencies
-```
-
----
-
-## Local Setup & Installation
-
-### Prerequisites
-
-* **Python 3.10** or higher
-* **pip** (Python package manager)
-* **Git**
-
-### Step-by-Step Guide
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com
-   cd Breaking-News
-   ```
-
-2. **Create and activate a virtual environment**
-   * **Windows (Command Prompt / PowerShell):**
-     ```bash
-     python -m venv venv
-     venv\Scripts\activate
-     ```
-   * **macOS / Linux:**
-     ```bash
-     python3 -m venv venv
-     source venv/bin/activate
-     ```
-
-3. **Install pinned dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Apply database migrations**
-   ```bash
-   python manage.py migrate
-   ```
-
-5. **Run the development server**
-   ```bash
-   python manage.py runserver
-   ```
-
-> [!TIP]
-> Once the server is active, access the main portal at `http://127.0.0` and inspect API endpoints via the browsable DRF interface.
-
----
-
-## API & Admin Access
-
-To manage articles, categories, and editorial content through the **Django Jazzmin** admin panel:
-
-1. Create an administrative superuser:
-   ```bash
-   python manage.py createsuperuser
-   ```
-2. Open `http://127.0.0admin/` in your browser and authenticate with your credentials.
-
-> [!NOTE]
-> Ensure `DEBUG = True` is enabled in `settings.py` during local development so Django serves uploaded files from `MEDIA_ROOT` without requiring a reverse proxy like Nginx.
-
----
-
-## Contributing
-
-Contributions, bug reports, and architectural improvements are welcome.
-
-1. Fork the repository (`https://github.com`)
-2. Create a feature branch (`git checkout -b feature/your-feature-name`)
-3. Commit your changes (`git commit -m "feat: add meaningful description"`)
-4. Push to your branch (`git push origin feature/your-feature-name`)
-5. Open a Pull Request
+1Tech/
+├── app1/
+│   ├── migrations/          # Database schema migrations
+│   ├── admin.py             # Custom dashboard stats, inline galleries & bulk actions
+│   ├── models.py            # Category, Brand, Product, ProductImage, Order, OrderItem, Post, Comment, Contact, Subscribe
+│   ├── urls.py              # Application URL routing
+│   └── views.py             # Storefront, filtering, search, checkout & review handlers
+├── config/
+│   ├── settings.py          # Core Django configuration, templates & static/media setup
+│   ├── urls.py              # Root URL dispatcher & media serving
+│   ├── asgi.py              # ASGI entry point
+│   └── wsgi.py              # WSGI entry point
+├── templates/
+│   ├── admin/
+│   │   └── index.html       # Custom analytics & cashflow admin dashboard
+│   ├── index.html           # Homepage (hero, flash deals, popular/new products, blog)
+│   ├── category.html        # Filterable product catalog
+│   ├── search.html          # Search results page
+│   ├── view.html            # Product detail, multi-angle gallery & reviews
+│   └── contact.html         # Cart checkout & customer inquiry form
+├── media/                   # Uploaded product, brand & post images
+├── db.sqlite3               # Local SQLite database
+├── manage.py                # Django CLI utility
+├── requirements.txt         # Project Python dependencies
+└── .gitignore               # Git exclusion rules

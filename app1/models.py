@@ -108,7 +108,15 @@ class Product(models.Model):
 
 class ProductImage(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='images')
-    image = models.ImageField(upload_to='product_images/')
+    title = models.CharField(max_length=60, default='Kamera bloki', blank=True, verbose_name="Rakurs nomi")
+    image = models.ImageField(upload_to='product_images/', verbose_name="Rasm")
+
+    class Meta:
+        verbose_name = "Qo'shimcha rasm"
+        verbose_name_plural = "Qo'shimcha rasmlar (Kamera bloki, Yon qirra, To'plam)"
+
+    def __str__(self):
+        return f"{self.product.title} — {self.title or 'Rasm'}"
 
 
 class Post(models.Model):
