@@ -105,10 +105,19 @@ class Product(models.Model):
     def get_monthly(self):
         return int(self.price / 12)
 
-
 class ProductImage(models.Model):
+    ANGLE_CHOICES = (
+        ("Kamera bloki", "Kamera bloki"),
+        ("Yon qirra", "Yon qirra"),
+        ("To'plam", "To'plam"),
+    )
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='images')
-    title = models.CharField(max_length=60, default='Kamera bloki', blank=True, verbose_name="Rakurs nomi")
+    title = models.CharField(
+        max_length=60,
+        choices=ANGLE_CHOICES,
+        default="Kamera bloki",
+        verbose_name="Rakurs nomi",
+    )
     image = models.ImageField(upload_to='product_images/', verbose_name="Rasm")
 
     class Meta:
@@ -116,7 +125,7 @@ class ProductImage(models.Model):
         verbose_name_plural = "Qo'shimcha rasmlar (Kamera bloki, Yon qirra, To'plam)"
 
     def __str__(self):
-        return f"{self.product.title} — {self.title or 'Rasm'}"
+        return f"{self.product.title} — {self.title}"
 
 
 class Post(models.Model):

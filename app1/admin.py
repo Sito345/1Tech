@@ -1,5 +1,5 @@
 from datetime import timedelta
-
+from django.forms.models import BaseInlineFormSet
 from django.contrib import admin
 from django.db.models import F, Sum
 from django.utils import timezone
@@ -22,11 +22,30 @@ from .models import (
 def fmt_sum(val):
     return f"{int(val or 0):,}".replace(",", " ") + " so'm"
 
+class ProductImageFormSet(BaseInlineFormSet):
+    def __init__(self, *args, **kwargs):
+        instance = kwargs.get("instance")
+        existing = set()
+        if instance and instance.pk:
+            existing = set(instance.images.values_list("title", flat=True))
+        missing = [t for t in ("Kamera bloki", "Yon qirra", "To'plam") if t not in existing]
+        if missing and "initial" not in kwargs:
+            kwargs["initial"] = [{"title": t} for t in missing]
+        super().__init__(*args, **kwargs)
+
+
 class ProductImageInline(admin.TabularInline):
     model = ProductImage
+    formset = ProductImageFormSet
     extra = 3
+    max_num = 3
     fields = ("preview", "title", "image")
     readonly_fields = ("preview",)
+
+    def get_extra(self, request, obj=None, **kwargs):
+        if obj and obj.pk:
+            return max(0, 3 - obj.images.count())
+        return 3
 
     @admin.display(description="Ko'rinishi")
     def preview(self, obj):
